@@ -21,16 +21,17 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Yiğit Emir Kalabalık","url":"https://yigitemirkalabalik.github.io/Kisisel-Web-Sitesi/","image":"https://yigitemirkalabalik.github.io/Kisisel-Web-Sitesi/assets/profile.jpg","jobTitle":"Bilgisayar Teknolojileri Öğrencisi","address":{"@type":"PostalAddress","addressLocality":"Karabük","addressCountry":"TR"},"sameAs":["https://github.com/yigitemirkalabalik","https://www.linkedin.com/in/yigitemirkalabalik/"]}
 </script>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  kendinden emin, sakin; bir mühendisin ürün kataloğu
    IDEA   sayfa açık renkli bir devre kartı: adaçayı zemin, bakır yollar, beyaz çipler
-   PICTURE girişte çalışan bir şema: Sensörler → ESP32 → Bulut / Yapay zekâ → Arayüz → Kullanıcı; her katman projeleri süzer
+   PICTURE girişte büyük portre fotoğraf; projelerde her ürünün kendi çizimi
    COLOUR açık adaçayı bantlar, beyaza yakın gövde, koyu yeşil ve bakır vurgu; koyu zemin yok
    TYPE   Space Grotesk başlıklar + Inter metin
-   LAYOUT laptop: üstte isim ve metin, altında tam genişlik şema; telefonda şema dikey */
+   LAYOUT laptop: solda isim, biyografi ve bilgiler, sağda fotoğraf; telefonda isim, fotoğraf, metin */
 :root{color-scheme:light;
 --bg:#fbfcfa;--ink:#111a15;--ink2:#3c4942;--mut:#617068;--line:#dde5df;--tint:#eef3ef;--card:#ffffff;
 --sage:#e4ede6;--sline:#c7d6cc;--green:#1d5c43;--green2:#174a36;--pcb2:#2c7356;
@@ -59,39 +60,25 @@ p{margin:0}
 .btn.pri{background:var(--green);border-color:var(--green);color:#fff}
 .btn.pri:hover{background:var(--green2);border-color:var(--green2)}
 
-/* hero board */
+/* hero */
 .hero{background:var(--sage);position:relative;overflow:hidden;border-bottom:1px solid var(--sline)}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(29,92,67,.14) 1px,transparent 1.5px);background-size:22px 22px;pointer-events:none}
-.hero .wrap{position:relative;padding-block:clamp(40px,6vw,72px) 28px}
-.hero-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 56px;align-items:end}
-.hero h1{font-size:clamp(44px,7vw,92px);font-weight:700}
-.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--ink2);max-width:34em}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(29,92,67,.12) 1px,transparent 1.5px);background-size:22px 22px;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"a p" "b p";column-gap:clamp(32px,6vw,96px);padding-block:clamp(40px,6vw,80px)}
+.h-a{grid-area:a;align-self:end}
+.h-b{grid-area:b}
+.h-p{grid-area:p;margin:0;align-self:stretch;display:flex;flex-direction:column}
+.h-p img{flex:1;width:100%;height:100%;min-height:420px;max-height:640px;object-fit:cover;object-position:50% 70%;border-radius:20px;background:var(--tint)}
+.h-p figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+.hero h1{font-size:clamp(44px,6.4vw,88px);font-weight:700}
+.role-line{font:500 clamp(18px,1.8vw,22px) "Space Grotesk",sans-serif;color:var(--green);margin-top:14px}
+.lead{font-size:clamp(17px,1.5vw,19px);line-height:1.65;color:var(--ink2);max-width:36em;margin-top:28px}
 .lead strong{color:var(--ink);font-weight:600}
 .now{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2);margin-bottom:22px}
 .now i{width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgba(33,164,87,.18)}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.board-wrap{position:relative;margin-top:40px}
-.board-cap{position:absolute;top:28px;left:0;max-width:300px;font-size:15px;color:var(--ink2)}
-.board-cap b{display:block;color:var(--ink);font:600 18px "Space Grotesk",sans-serif;margin-bottom:4px}
-.board{position:relative;height:330px}
-.board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.board text{font-family:"Space Grotesk",sans-serif}
-.chip{cursor:pointer;outline:none}
-.chip .body{fill:#fff;stroke:var(--chip);stroke-width:1.5;transition:stroke .2s,fill .2s}
-.chip:hover .body,.chip:focus-visible .body{stroke:var(--cu)}
-.chip.on .body{fill:#fff8f1;stroke:var(--cu);stroke-width:2.5}
-.chip .pin{fill:#90a49a}
-.chip.on .pin{fill:var(--cu)}
-.chip .t{fill:var(--ink);font-size:15px;font-weight:600}
-.chip .s{fill:var(--mut);font-size:12.5px}
-.trace{fill:none;stroke:var(--cu);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.via{fill:var(--sage);stroke:var(--cu);stroke-width:2}
-.pulse{fill:var(--cu2)}
-.readout{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-top:1px solid var(--sline);margin-top:18px;padding-top:16px;font-size:15px;color:var(--ink2);min-height:62px}
-.readout b{color:var(--ink);font-weight:600}
-.readout .names{flex:1 1 320px}
-.readout button{all:unset;cursor:pointer;color:var(--cu2);font-weight:600;white-space:nowrap;padding:8px 0}
-.readout button:hover{text-decoration:underline}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin:36px 0 0;padding-top:24px;border-top:1px solid var(--sline)}
+.facts dt{font-size:14px;color:var(--mut)}
+.facts dd{margin:2px 0 0;font-weight:600}
 
 /* sections */
 .sec{padding-block:clamp(56px,8vw,104px)}
@@ -99,16 +86,6 @@ p{margin:0}
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(28px,4vw,48px)}
 .sec-head p{color:var(--ink2);max-width:36em}
 
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
-.photo{border-radius:16px;overflow:hidden;background:var(--tint);aspect-ratio:4/5}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:52% 62%}
-.cap{font-size:14px;color:var(--mut);margin-top:10px}
-.about .txt p{font-size:clamp(18px,1.7vw,21px);line-height:1.6}
-.about .txt p+p{margin-top:16px;font-size:17px;color:var(--ink2)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:32px 0 0;padding-top:28px;border-top:1px solid var(--line)}
-.facts dt{font-size:14px;color:var(--mut)}
-.facts dd{margin:2px 0 0;font-weight:600}
 
 /* experience */
 .xp article{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:8px 40px;padding-block:28px;border-top:1px solid var(--line)}
@@ -124,7 +101,6 @@ p{margin:0}
 .filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:500 15px Inter,sans-serif;cursor:pointer}
 .filters button:hover{border-color:var(--ink2);color:var(--ink)}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.filters .node{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
 .case:nth-of-type(even) .art{order:-1}
 .art{background:var(--sage);border-radius:18px;aspect-ratio:520/380;overflow:hidden}
@@ -206,10 +182,10 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
 .top nav a.opt{display:none}
 }
 @media (max-width:760px){
-.hero-head,.about,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}
-.board-wrap{margin-top:28px}
-.board-cap{position:static;margin-bottom:26px}
-.board{height:520px}
+.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "p" "b"}
+.h-p{margin-top:28px}
+.h-p img{min-height:0;max-height:none;flex:none}
 .top nav{display:none}
 .top .btn{margin-left:auto}
 .case,.case:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
@@ -217,12 +193,119 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
 .xp article{grid-template-columns:minmax(0,1fr)}
 .rows li{grid-template-columns:minmax(0,1fr) auto}
 .rows .d{grid-column:1/-1;grid-row:2}
-.about .photo{max-width:420px}
 }
 @media (max-width:520px){
-.skills,.facts{grid-template-columns:minmax(0,1fr)}
+.skills{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ── hareket ve etkileşim ── */
+.wd{display:inline-block}
+.h-p figcaption{position:relative;z-index:1}
+.tilt{position:relative;flex:1;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.frame{position:relative;flex:1;display:flex;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 60px -30px rgba(17,40,28,.45)}
+.frame img{border-radius:0!important}
+.glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.38),transparent 46%);mix-blend-mode:soft-light}
+.tilt.on .glare{opacity:1}
+.tag{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px -12px rgba(17,40,28,.35);font-size:13px;color:var(--ink2);text-decoration:none;transform:translateZ(40px);transition:box-shadow .3s}
+.tag span{display:grid;line-height:1.3}
+.tag b{font:600 15px "Space Grotesk",sans-serif;color:var(--ink)}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgba(33,164,87,.18)}
+.tag svg{width:22px;height:22px;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round}
+a.tag:hover{box-shadow:0 16px 36px -12px rgba(17,40,28,.5)}
+.t1{left:-28px;bottom:36px}
+.t2{right:-22px;top:28px}
+
+/* menü göstergesi */
+.top nav{position:relative}
+.top nav a{position:relative;z-index:1;transition:color .25s}
+.top nav a:hover{background:none}
+.top nav a.act{color:var(--ink)}
+.ind{position:absolute;top:0;left:0;height:100%;border-radius:8px;background:var(--tint);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.top{position:sticky}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--cu);transform:scaleX(0);transform-origin:0 50%}
+
+/* düğmeler ve linkler */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:translateY(101%);transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+.btn:hover::before{transform:none}
+.btn:hover{color:#fff;border-color:var(--ink)}
+.btn.pri::before{background:var(--ink)}
+.go{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1.5px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.go:hover{background-size:100% 1.5px;text-decoration:none}
+
+/* kartlar ve satırlar */
+.art{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.case:hover .art{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(17,40,28,.4)}
+.rows li{position:relative;isolation:isolate;transition:padding .35s cubic-bezier(.2,.7,.2,1)}
+.rows li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sage);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1);border-radius:10px}
+.rows li:hover::before{transform:none}
+.rows li:hover{padding-inline:16px}
+.skill{border:1px solid transparent;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,background .35s}
+.skill:hover{transform:translateY(-4px);border-color:var(--cu);background:#fff}
+.skill li::before{transition:transform .35s}
+.skill:hover li::before{transform:rotate(45deg)}
+
+@media (prefers-reduced-motion:no-preference){
+.wd{animation:rise .9s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(.08s + var(--i)*.09s)}
+.now,.role-line{animation:fade .8s .45s both}
+.h-b{animation:fade .9s .6s both}
+.frame{animation:unclip 1.1s .15s cubic-bezier(.7,0,.2,1) both}
+.tag{animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both}
+.t1{animation-delay:1s}.t2{animation-delay:1.15s}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+@supports (animation-timeline:scroll()){
+.top::after{animation:grow linear both;animation-timeline:scroll(root)}
+.art svg{animation:par linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+}
+.case .art *{animation-play-state:paused}
+.case.in .art *{animation-play-state:running}
+.flow{animation:flow 1.2s linear infinite}
+.ptr{animation:ptr 5s cubic-bezier(.6,0,.3,1) infinite}
+.slot{fill:var(--tint);animation:book 5s infinite}
+.slotT{animation:bookT 5s infinite}
+.dragcard{animation:drag 6s cubic-bezier(.6,0,.3,1) infinite}
+.dragcard .shd{animation:lift 6s cubic-bezier(.6,0,.3,1) infinite}
+.ty1,.ty2{transform-box:fill-box;transform-origin:0 50%;animation:type 3.2s ease-in-out infinite}
+.ty2{animation-delay:.5s}
+.drops circle{animation:drop 1.35s cubic-bezier(.5,0,1,1) infinite;animation-delay:var(--d)}
+.hand{transform-origin:420px 118px;animation:spin 8s linear infinite}
+.wf1,.wf2{animation:wifi 1.8s ease-in-out infinite}
+.wf2{animation-delay:.3s}
+.plant{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite alternate;animation-delay:var(--d)}
+.chart{stroke-dasharray:1;animation:draw 4s cubic-bezier(.4,0,.2,1) infinite}
+.upper{transform-origin:135px 282px;animation:sh 6s ease-in-out infinite}
+.fore{transform-origin:214px 160px;animation:el 6s ease-in-out infinite}
+.tool{animation:tool 6s infinite}
+}
+@keyframes rise{from{opacity:0;transform:translateY(.45em) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes unclip{from{clip-path:inset(100% 0 0 0 round 20px)}to{clip-path:inset(0 0 0 0 round 20px)}}
+@keyframes pop{from{opacity:0;transform:translateZ(40px) scale(.7)}to{opacity:1;transform:translateZ(40px) scale(1)}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes par{from{transform:translateY(14px)}to{transform:translateY(-14px)}}
+@keyframes flow{to{stroke-dashoffset:-22}}
+@keyframes ptr{0%{transform:translate(150px,150px);opacity:0}10%{opacity:1}42%{transform:translate(338px,190px)}46%{transform:translate(338px,190px) scale(.8)}50%{transform:translate(338px,190px) scale(1)}86%{opacity:1;transform:translate(338px,190px)}100%{opacity:0;transform:translate(338px,190px)}}
+@keyframes book{0%,46%{fill:var(--tint)}52%,92%{fill:var(--pcb2)}100%{fill:var(--tint)}}
+@keyframes bookT{0%,46%{opacity:0}54%,90%{opacity:1}100%{opacity:0}}
+@keyframes drag{0%,12%{transform:none}24%{transform:translate(6px,-12px) rotate(-5deg)}62%{transform:translate(128px,-12px) rotate(-5deg)}74%,100%{transform:translate(122px,0)}}
+@keyframes lift{0%,12%,74%,100%{opacity:0}24%,62%{opacity:.14}}
+@keyframes type{0%{transform:scaleX(.15)}45%,80%{transform:scaleX(1)}100%{transform:scaleX(.15)}}
+@keyframes drop{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wifi{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes draw{0%{stroke-dashoffset:1}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes sh{0%,15%,100%{transform:none}45%,65%{transform:rotate(9deg)}}
+@keyframes el{0%,15%,100%{transform:none}45%,65%{transform:rotate(38deg)}}
+@keyframes tool{0%,44%,70%,100%{fill:var(--cu)}50%,64%{fill:var(--pcb2)}}
+@media (max-width:760px){
+.t1{left:12px;bottom:14px}.t2{right:12px;top:12px}
+.tilt{flex:none}
+.frame{flex:none}
+.frame img{aspect-ratio:4/3.6!important;object-position:50% 78%!important}
+}
 </style>
 </head>
 <body>
@@ -230,8 +313,7 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#">Yiğit Emir Kalabalık</a>
-    <nav aria-label="Bölümler">
-      <a href="#hakkimda" class="opt">Hakkımda</a>
+    <nav aria-label="Bölümler" id="nav"><span class="ind" id="ind"></span>
       <a href="#deneyim">Deneyim</a>
       <a href="#projeler">Projeler</a>
       <a href="#beceriler" class="opt">Beceriler</a>
@@ -243,44 +325,31 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
 
 <main>
 <section class="hero" aria-labelledby="isim">
-  <div class="wrap">
-    <div class="hero-head">
-      <div>
-        <p class="now"><i></i>Şu an NOVAHUN'da ürün geliştiriyor</p>
-        <h1 id="isim">Yiğit Emir Kalabalık</h1>
-      </div>
-      <div>
-        <p class="lead">Web uygulamaları ve ESP32 tabanlı IoT ürünleri geliştiriyorum. Sensörden arayüze kadar her katmanda çalışıyorum. Karabük Teknokent'te ekiple geliştirdiğimiz <strong>UzmanMentor</strong> yayında.</p>
-        <div class="cta">
-          <a class="btn pri" href="#projeler">Projeleri gör</a>
-          <button class="btn" type="button" data-cv>CV'yi aç</button>
-          <a class="btn" href="https://github.com/yigitemirkalabalik" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/yigitemirkalabalik/" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
+  <div class="wrap hero-grid">
+    <div class="h-a">
+      <p class="now"><i></i>Şu an NOVAHUN'da ürün geliştiriyor</p>
+      <h1 id="isim"><span class="wd" style="--i:0">Yiğit</span> <span class="wd" style="--i:1">Emir</span> <span class="wd" style="--i:2">Kalabalık</span></h1>
+      <p class="role-line">Web ve IoT ürün geliştirici, Bilgisayar Teknolojileri öğrencisi</p>
     </div>
-    <div class="board-wrap"><p class="board-cap"><b>Çalıştığım katmanlar</b>Bir katman seç, onu kullanan projeler aşağıda listelensin.</p>
-    <div class="board" id="board" role="group" aria-label="Çalıştığım katmanlar. Bir katman seçince onu kullanan projeler listelenir."><svg id="boardSvg"></svg></div></div>
-    <div class="readout" aria-live="polite">
-      <span class="names" id="readNames"></span>
-      <button type="button" id="readGo">Projelerde göster →</button>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="hakkimda">
-  <div class="wrap about">
-    <figure style="margin:0">
-      <div class="photo"><img src="assets/profile.jpg" alt="Yiğit Emir Kalabalık, Karabük Teknokent'te" width="1080" height="1001"></div>
-      <figcaption class="cap">Karabük Teknokent, 2026</figcaption>
+    <figure class="h-p">
+      <div class="tilt" id="tilt">
+        <div class="frame"><img src="assets/profile.jpg" alt="Yiğit Emir Kalabalık, Karabük Teknokent'te" width="1080" height="1001" fetchpriority="high"><span class="glare"></span></div>
+        <a class="tag t1" href="https://uzmanmentor.com" target="_blank" rel="noopener"><i></i><span><b>UzmanMentor</b>yayında</span></a>
+        <span class="tag t2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span><b>NOVAHUN</b>kurucu ekip</span></span>
+      </div>
+      <figcaption>Karabük Teknokent, 2026</figcaption>
     </figure>
-    <div class="txt">
-      <h2 style="margin-bottom:24px">Hakkımda</h2>
-      <p>Gerçek kullanıcı ihtiyaçlarından yola çıkarak ürün geliştiriyorum. Bir fikri önce çalışan bir prototipe, sonra insanların kullandığı bir ürüne dönüştürmeyi seviyorum.</p>
-      <p>Web tarafında React ve Next.js ile platformlar, donanım tarafında ESP32 ve Arduino ile sensörlü otomasyon sistemleri geliştiriyorum. Karabük Teknokent stajımdan sonra NOVAHUN'un kurucu ekibinde yazılım ve donanım projeleri üzerinde çalışıyorum.</p>
+    <div class="h-b">
+      <p class="lead">Gerçek kullanıcı ihtiyaçlarından yola çıkarak ürün geliştiriyorum. Web tarafında React ve Next.js ile platformlar, donanım tarafında ESP32 ve Arduino ile sensörlü otomasyon sistemleri geliştiriyorum. Karabük Teknokent'te ekiple geliştirdiğimiz <strong>UzmanMentor</strong> yayında.</p>
+      <div class="cta">
+        <a class="btn pri" href="#projeler">Projeleri gör</a>
+        <button class="btn" type="button" data-cv>CV'yi aç</button>
+        <a class="btn" href="https://github.com/yigitemirkalabalik" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/yigitemirkalabalik/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
       <dl class="facts">
-        <div><dt>Eğitim</dt><dd>Bilgisayar Teknolojileri, Önlisans</dd></div>
         <div><dt>Şu an</dt><dd>NOVAHUN, Karabük Teknokent</dd></div>
+        <div><dt>Eğitim</dt><dd>Bilgisayar Teknolojileri, Önlisans</dd></div>
         <div><dt>Konum</dt><dd>Karabük</dd></div>
         <div><dt>Yabancı dil</dt><dd>İngilizce, B1</dd></div>
       </dl>
@@ -288,11 +357,12 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
   </div>
 </section>
 
+
 <section class="sec" id="deneyim">
   <div class="wrap">
-    <div class="sec-head"><h2>Deneyim</h2></div>
+    <div class="sec-head rv"><h2>Deneyim</h2></div>
     <div class="xp">
-      <article>
+      <article class="rv">
         <div class="when">Ağu 2026 – Devam</div>
         <div>
           <h3>NOVAHUN, Karabük Teknokent</h3>
@@ -300,7 +370,7 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
           <ul><li>Yazılım ve donanım ürünlerinin tasarım ve geliştirme süreçlerinde görev alıyorum.</li></ul>
         </div>
       </article>
-      <article>
+      <article class="rv">
         <div class="when">Haz – Ağu 2026</div>
         <div>
           <h3>Karabük Teknokent</h3>
@@ -318,7 +388,7 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
 
 <section class="sec" id="projeler">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv">
       <h2>Projeler</h2>
       <div class="filters" role="group" aria-label="Projeleri süz" id="filters">
         <button type="button" data-f="all" aria-pressed="true">Tümü</button>
@@ -347,7 +417,8 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
         <rect x="48" y="252" width="146" height="72" rx="10" class="tf" opacity=".55"/>
         <text x="216" y="96" style="font-weight:600">Haftalık program</text>
         <g id="cal"></g>
-        <path d="M194 140C238 140 262 197 322 197" class="cus" stroke-dasharray="5 6"/>
+        <path d="M194 140C238 140 262 197 322 197" class="cus flow" stroke-dasharray="5 6"/>
+        <g class="ptr"><path d="M0 0L0 19L5 14.5L9 22.5L12.5 21L8.5 13H15Z" style="fill:var(--ink);stroke:#fff;stroke-width:1.5;stroke-linejoin:round"/></g>
       </svg></div>
     </article>
 
@@ -366,7 +437,7 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
         <g id="kanban"></g>
         <rect x="292" y="262" width="178" height="68" rx="16" class="gn"/>
         <path d="M316 284l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" class="w"/>
-        <rect x="340" y="282" width="108" height="8" rx="4" class="w" opacity=".9"/><rect x="340" y="298" width="76" height="8" rx="4" class="w" opacity=".55"/>
+        <rect x="340" y="282" width="108" height="8" rx="4" class="w ty1" opacity=".9"/><rect x="340" y="298" width="76" height="8" rx="4" class="w ty2" opacity=".55"/>
       </svg></div>
     </article>
 
@@ -389,11 +460,11 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
         <text x="236" y="210" style="font-size:10px;font-weight:700;fill:#0f2a1f">ESP32</text>
         <circle cx="216" cy="248" r="5" class="cuf"/><text x="228" y="252" class="w" style="font-size:12px">YemGo</text>
         <rect x="240" y="268" width="20" height="22" class="ik"/>
-        <circle cx="250" cy="304" r="4" class="cuf"/><circle cx="246" cy="318" r="4" class="ik"/><circle cx="254" cy="330" r="4" class="cuf"/>
+        <g class="drops"><circle cx="250" cy="296" r="4" class="cuf" style="--d:0s"/><circle cx="246" cy="296" r="4" class="ik" style="--d:.45s"/><circle cx="254" cy="296" r="4" class="cuf" style="--d:.9s"/></g>
         <path d="M196 340Q250 362 304 340Z" class="pg"/>
-        <path d="M316 166a22 22 0 0 1 22 22M316 152a36 36 0 0 1 36 36" class="cus"/>
+        <path d="M316 166a22 22 0 0 1 22 22" class="cus wf1"/><path d="M316 152a36 36 0 0 1 36 36" class="cus wf2"/>
         <circle cx="420" cy="118" r="46" class="pg"/>
-        <path d="M420 118V90M420 118l18 10" class="ln"/><circle cx="420" cy="118" r="4" class="ik"/>
+        <path d="M420 118l18 10" class="ln"/><path d="M420 118V84" class="ln hand"/><circle cx="420" cy="118" r="4" class="ik"/>
         <text x="372" y="194">08:00</text><text x="428" y="194">18:00</text>
         <text x="372" y="214" style="font-size:12px;fill:var(--mut)">besleme saatleri</text>
       </svg></div>
@@ -410,7 +481,7 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
       <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Topraksız tarım kanalında bitkiler, sensör ve ölçüm grafiği">
         <rect x="300" y="36" width="186" height="116" rx="12" class="pg"/>
         <text x="316" y="62" style="font-weight:600">pH 6,2</text><text x="400" y="62" style="font-weight:600">EC 1,8</text>
-        <path d="M316 132L346 120L372 124L398 104L424 108L452 84L470 80" class="cus"/>
+        <path d="M316 132L346 120L372 124L398 104L424 108L452 84L470 80" class="cus chart" pathLength="1"/>
         <path d="M316 136H470" class="lt"/>
         <g id="plants"></g>
         <rect x="36" y="236" width="420" height="50" rx="25" class="pg"/>
@@ -432,17 +503,21 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
         <path d="M40 342H480" class="ln"/>
         <rect x="70" y="312" width="130" height="30" rx="6" class="ik"/>
         <rect x="104" y="276" width="62" height="38" rx="8" class="gn"/>
-        <path d="M135 282L214 160" style="stroke:var(--pcb2);stroke-width:30;stroke-linecap:round"/>
-        <path d="M214 160L330 136" style="stroke:var(--pcb2);stroke-width:24;stroke-linecap:round"/>
+        <g class="upper">
+          <path d="M135 282L214 160" style="stroke:var(--pcb2);stroke-width:30;stroke-linecap:round"/>
+          <g class="fore">
+            <path d="M214 160L330 136" style="stroke:var(--pcb2);stroke-width:24;stroke-linecap:round"/>
+            <circle cx="330" cy="136" r="14" class="pg"/>
+            <rect x="342" y="118" width="14" height="36" rx="3" class="cuf"/>
+            <path d="M356 124h18v8h-10M356 148h18v-8h-10" class="ln"/>
+          </g>
+          <circle cx="214" cy="160" r="17" class="pg"/><circle cx="214" cy="160" r="5" class="ik"/>
+        </g>
         <circle cx="135" cy="282" r="19" class="pg"/><circle cx="135" cy="282" r="6" class="ik"/>
-        <circle cx="214" cy="160" r="17" class="pg"/><circle cx="214" cy="160" r="5" class="ik"/>
-        <circle cx="330" cy="136" r="14" class="pg"/>
-        <rect x="342" y="118" width="14" height="36" rx="3" class="cuf"/>
-        <path d="M356 124h18v8h-10M356 148h18v-8h-10" class="ln"/>
         <path d="M352 168A130 130 0 0 1 418 244" class="cus" stroke-dasharray="6 7"/>
         <text x="390" y="186" style="font-size:13px">uç değişimi</text>
         <rect x="380" y="252" width="116" height="10" rx="3" class="ik"/>
-        <rect x="392" y="262" width="22" height="16" rx="3" class="cuf"/><path d="M396 278v18h4v-12h6v12h4v-18" class="ln"/>
+        <rect x="392" y="262" width="22" height="16" rx="3" class="cuf tool"/><path d="M396 278v18h4v-12h6v12h4v-18" class="ln"/>
         <rect x="428" y="262" width="22" height="16" rx="3" class="cuf"/><path d="M439 278v14l-5 8h10l-5-8" class="ln"/>
         <rect x="464" y="262" width="22" height="16" rx="3" class="cuf"/><path d="M475 278v10M463 300a12 9 0 0 1 24 0Z" class="ln"/>
       </svg></div>
@@ -469,12 +544,12 @@ dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint
 
 <section class="sec" id="beceriler">
   <div class="wrap">
-    <div class="sec-head"><h2>Beceriler</h2><p>Her biri yukarıdaki projelerde kullanıldı.</p></div>
+    <div class="sec-head rv"><h2>Beceriler</h2><p>Her biri yukarıdaki projelerde kullanıldı.</p></div>
     <div class="skills">
-      <div class="skill"><h3>Web</h3><ul><li>React, Next.js</li><li>TypeScript, JavaScript</li><li>HTML, CSS, PHP</li><li>Firebase, Vercel</li></ul><p>UzmanMentor, Nexflow, Rifer, RandevuKap</p></div>
-      <div class="skill"><h3>Gömülü sistemler</h3><ul><li>ESP32, Arduino</li><li>C / C++</li><li>Sensörler, RFID</li><li>Donanım prototipleme</li></ul><p>YemGo, AROPS, Vigilant-X, El Konsolu</p></div>
-      <div class="skill"><h3>Yapay zekâ ve veri</h3><ul><li>Python</li><li>Yapay zekâ entegrasyonu</li><li>Veri analizi</li></ul><p>FarmGo, Nexflow, Mindeal, Quizzy</p></div>
-      <div class="skill"><h3>Tasarım ve sunum</h3><ul><li>3D tasarım</li><li>Afiş ve logo</li><li>Video kurgu</li><li>Ürün sunumu</li></ul><p>Proje tanıtımları ve Teknokent sunumları</p></div>
+      <div class="skill rv"><h3>Web</h3><ul><li>React, Next.js</li><li>TypeScript, JavaScript</li><li>HTML, CSS, PHP</li><li>Firebase, Vercel</li></ul><p>UzmanMentor, Nexflow, Rifer, RandevuKap</p></div>
+      <div class="skill rv"><h3>Gömülü sistemler</h3><ul><li>ESP32, Arduino</li><li>C / C++</li><li>Sensörler, RFID</li><li>Donanım prototipleme</li></ul><p>YemGo, AROPS, Vigilant-X, El Konsolu</p></div>
+      <div class="skill rv"><h3>Yapay zekâ ve veri</h3><ul><li>Python</li><li>Yapay zekâ entegrasyonu</li><li>Veri analizi</li></ul><p>FarmGo, Nexflow, Mindeal, Quizzy</p></div>
+      <div class="skill rv"><h3>Tasarım ve sunum</h3><ul><li>3D tasarım</li><li>Afiş ve logo</li><li>Video kurgu</li><li>Ürün sunumu</li></ul><p>Proje tanıtımları ve Teknokent sunumları</p></div>
     </div>
   </div>
 </section>
@@ -537,93 +612,59 @@ const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.
 const cal=document.getElementById("cal");
 ["Pzt","Sal","Çar","Per","Cum"].forEach((d,i)=>{const t=el("text",{x:216+i*54,y:122,style:"font-size:12px;fill:var(--mut)"},cal);t.textContent=d;
   for(let r=0;r<4;r++){const hot=i===2&&r===1,busy=i===4&&r===2;
-    el("rect",{x:216+i*54,y:132+r*46,width:46,height:38,rx:7,class:hot?"gn":busy?"pg":"tf",...(busy?{style:"stroke:var(--cu)"}:{})},cal);
-    if(hot){const t=el("text",{x:221+i*54,y:156+r*46,class:"w",style:"font-size:12px;font-weight:600"},cal);t.textContent="14:00"}}});
+    el("rect",{x:216+i*54,y:132+r*46,width:46,height:38,rx:7,class:hot?"slot":busy?"pg":"tf",...(busy?{style:"stroke:var(--cu)"}:{})},cal);
+    if(hot){const t=el("text",{x:221+i*54,y:156+r*46,class:"w slotT",style:"font-size:12px;font-weight:600"},cal);t.textContent="14:00"}}});
 const kb=document.getElementById("kanban");
-[["Yapılacak",3],["Sürüyor",2],["Bitti",2]].forEach(([h,n],c)=>{const x=110+c*122;const t=el("text",{x,y:62,style:"font-weight:600;font-size:13px"},kb);t.textContent=h;
+[["Yapılacak",2],["Sürüyor",2],["Bitti",2]].forEach(([h,n],c)=>{const x=110+c*122;const t=el("text",{x,y:62,style:"font-weight:600;font-size:13px"},kb);t.textContent=h;
   for(let i=0;i<n;i++){const y=78+i*58;el("rect",{x,y,width:110,height:48,rx:8,class:"tf"},kb);el("rect",{x:x+10,y:y+12,width:70,height:7,rx:3.5,class:"ik"},kb);el("rect",{x:x+10,y:y+27,width:48,height:6,rx:3,class:"mu"},kb);
     if(c===2)el("circle",{cx:x+94,cy:y+16,r:5,style:"fill:var(--live)"},kb)}});
-const drag=el("g",{transform:"translate(196 200) rotate(-5)"},kb);el("rect",{x:4,y:6,width:110,height:48,rx:8,style:"fill:var(--ink);opacity:.1"},drag);el("rect",{x:0,y:0,width:110,height:48,rx:8,class:"pg"},drag);el("rect",{x:10,y:12,width:76,height:7,rx:3.5,class:"cuf"},drag);el("rect",{x:10,y:27,width:52,height:6,rx:3,class:"mu"},drag);
+const drag=el("g",{class:"dragcard"},el("g",{transform:"translate(110 194)"},kb));el("rect",{x:4,y:6,width:110,height:48,rx:8,class:"shd",style:"fill:var(--ink);opacity:.1"},drag);el("rect",{x:0,y:0,width:110,height:48,rx:8,class:"pg"},drag);el("rect",{x:10,y:12,width:76,height:7,rx:3.5,class:"cuf"},drag);el("rect",{x:10,y:27,width:52,height:6,rx:3,class:"mu"},drag);
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const pl=document.getElementById("pellets");for(let i=0;i<26;i++){const y=88+rnd()*56,w=(y-62)/88,x=196+w*8+rnd()*(108-w*16);el("circle",{cx:x,cy:y,r:3.4,class:rnd()>.5?"cuf":"ik"},pl)}
 const pg=document.getElementById("plants");[96,186,276,366].forEach((x,i)=>{const h=70+i%2*24;
   el("path",{d:`M${x-16} 238L${x+16} 238L${x+11} 222H${x-11}Z`,class:"pg"},pg);
-  el("path",{d:`M${x} 222V${222-h}`,style:"stroke:var(--leaf);stroke-width:3;fill:none"},pg);
-  for(let k=0;k<3;k++){const y=222-h*(.35+k*.25),s=k%2?1:-1;el("ellipse",{cx:x+s*15,cy:y,rx:17,ry:7,transform:`rotate(${s*-28} ${x+s*15} ${y})`,style:`fill:var(--leaf);opacity:${.75+k*.1}`},pg)}
+  const sw=el("g",{class:"plant",style:`--d:${i*.35}s`},pg);
+  el("path",{d:`M${x} 222V${222-h}`,style:"stroke:var(--leaf);stroke-width:3;fill:none"},sw);
+  for(let k=0;k<3;k++){const y=222-h*(.35+k*.25),s=k%2?1:-1;el("ellipse",{cx:x+s*15,cy:y,rx:17,ry:7,transform:`rotate(${s*-28} ${x+s*15} ${y})`,style:`fill:var(--leaf);opacity:${.75+k*.1}`},sw)}
   el("path",{d:`M${x-6} 286q-4 18 2 30M${x} 286v34M${x+6} 286q4 18-2 30`,style:"stroke:var(--mut);stroke-width:1.4;fill:none"},pg)});
 
-/* katmanlar ve projeler */
-const LAYERS=[
- {id:"sensor",t:"Sensörler",s:"Gaz, alev, RFID",k:["yemgo","farmgo","vigilant","itfaiye"]},
- {id:"mcu",t:"ESP32 / Arduino",s:"C / C++",k:["yemgo","arops","vigilant","itfaiye","konsol"]},
- {id:"cloud",t:"Bulut",s:"Firebase, Vercel",k:["uzmanmentor","nexflow","randevukap","rotus"]},
- {id:"ai",t:"Yapay zekâ",s:"Python, AI asistan",k:["farmgo","nexflow","mindeal","quizzy","natural","vigilant"]},
- {id:"ui",t:"Arayüz",s:"React, Next.js",k:["uzmanmentor","nexflow","rifer","rotus","randevukap","natural"]},
- {id:"user",t:"Kullanıcı",s:"Yayındaki ürünler",k:["uzmanmentor","nexflow","yemgo","rotus","randevukap"]}];
 const items=[...document.querySelectorAll("[data-k]")];
-const nameOf=k=>{const e=items.find(i=>i.dataset.k===k);return e?(e.querySelector("h3,.n")||{}).textContent:k};
-
-/* şema */
-const svg=document.getElementById("boardSvg"),board=document.getElementById("board");
-let sel="mcu",paths=[],raf=0,visible=true;
-function layout(W,H){
-  const v=W<640,n={};
-  if(!v){const cw=Math.min(176,(W-40)/5.6),ch=68,y=H*.66,gap=(W-cw*5)/4;
-    ["sensor","mcu","cloud","ui","user"].forEach((id,i)=>n[id]={x:i*(cw+gap),y:y-ch/2,w:cw,h:ch});
-    n.ai={x:(n.cloud.x+n.ui.x)/2,y:H*.12,w:cw,h:ch};
-  }else{const cw=Math.min(W-70,300),ch=56,step=(H-ch)/5;
-    ["sensor","mcu","cloud","ai","ui","user"].forEach((id,i)=>n[id]={x:i%2?W-cw:0,y:i*step,w:cw,h:ch});}
-  return{n,v};
-}
-function route(a,b,v){
-  if(!v){
-    if(Math.abs(a.y-b.y)<2){const y=a.y+a.h/2,x1=a.x+a.w,x2=b.x,m=(x1+x2)/2;return{d:`M${x1} ${y}H${m-10}l10 -10l10 10H${x2}`,via:[m,y-10]}}
-    const down=a.y<b.y;
-    if(down){const x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x+b.w*.5,y2=b.y;return{d:`M${x1} ${y1}H${x2-14}q14 0 14 14V${y2}`,via:[x2,y1+14]}}
-    const x1=a.x+a.w*.5,y1=a.y,x2=b.x,y2=b.y+b.h/2;return{d:`M${x1} ${y1}V${y2+14}q0 -14 14 -14H${x2}`,via:[x1,y2+14]};
-  }
-  const ax=a.x+a.w/2,bx=b.x+b.w/2,y1=a.y+a.h+6,y2=b.y-6,m=(y1+y2)/2,s=bx>ax?1:-1;
-  return{d:`M${ax} ${y1}V${m-8}L${ax+8*s} ${m}H${bx-8*s}L${bx} ${m+8}V${y2}`,via:[(ax+bx)/2,m]};
-}
-function draw(){
-  const W=board.clientWidth,H=board.clientHeight;if(!W)return;
-  const{n,v}=layout(W,H);svg.innerHTML="";paths=[];
-  const tg=el("g",{},svg);
-  const order=v?[["sensor","mcu"],["mcu","cloud"],["cloud","ai"],["ai","ui"],["ui","user"]]:[["sensor","mcu"],["mcu","cloud"],["cloud","ui"],["ui","user"],["cloud","ai"],["ai","ui"]];
-  order.forEach(([a,b])=>{const r=route(n[a],n[b],v);paths.push(el("path",{d:r.d,class:"trace"},tg));el("circle",{cx:r.via[0],cy:r.via[1],r:4.5,class:"via"},tg)});
-  LAYERS.forEach(L=>{const b=n[L.id],g=el("g",{class:"chip"+(L.id===sel?" on":""),tabindex:0,role:"button","aria-pressed":L.id===sel,"aria-label":L.t+", "+L.k.length+" proje","data-id":L.id},svg);
-    const pins=Math.max(3,Math.floor(b.w/22));for(let i=0;i<pins;i++){const px=b.x+14+i*((b.w-28)/(pins-1))-3;el("rect",{x:px,y:b.y-6,width:6,height:6,class:"pin"},g);el("rect",{x:px,y:b.y+b.h,width:6,height:6,class:"pin"},g)}
-    el("rect",{x:b.x,y:b.y,width:b.w,height:b.h,rx:6,class:"body"},g);
-    el("circle",{cx:b.x+10,cy:b.y+10,r:2.5,style:"fill:var(--chip)"},g);
-    const t=el("text",{x:b.x+16,y:b.y+b.h/2-2,class:"t"},g);t.textContent=L.t;
-    const s=el("text",{x:b.x+16,y:b.y+b.h/2+17,class:"s"},g);s.textContent=L.s;
-    g.addEventListener("click",()=>select(L.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(L.id)}});});
-  pulse();
-}
-function select(id){sel=id;svg.querySelectorAll(".chip").forEach(c=>{const on=c.dataset.id===id;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)});readout()}
-function readout(){const L=LAYERS.find(l=>l.id===sel),names=document.getElementById("readNames");names.textContent="";
-  const b=document.createElement("b");b.textContent=L.t+": ";names.append(b,L.k.map(nameOf).join(", "))}
-document.getElementById("readGo").addEventListener("click",()=>{applyFilter({node:LAYERS.find(l=>l.id===sel)});document.getElementById("projeler").scrollIntoView({behavior:reduce?"auto":"smooth"})});
-function pulse(){cancelAnimationFrame(raf);if(reduce||!paths.length)return;
-  const dots=paths.map(p=>({p,len:p.getTotalLength(),c:el("circle",{r:3.2,class:"pulse"},svg)}));const t0=performance.now();
-  const tick=t=>{if(visible)dots.forEach((d,i)=>{const pt=d.p.getPointAtLength(((t-t0)/2400+i*.17)%1*d.len);d.c.setAttribute("cx",pt.x);d.c.setAttribute("cy",pt.y)});raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
-const boardRO=new ResizeObserver(draw);boardRO.observe(board);
-const boardIO=new IntersectionObserver(es=>{visible=es[0].isIntersecting});boardIO.observe(board);
-readout();
 
 /* filtreler */
-const fbox=document.getElementById("filters");let nodeBtn=null;
-function applyFilter({cat="all",node=null}){
+const fbox=document.getElementById("filters");
+function applyFilter(cat){
   const run=()=>{
-    items.forEach(i=>{i.hidden=!(node?node.k.includes(i.dataset.k):cat==="all"||i.dataset.c.split(" ").includes(cat))});
-    fbox.querySelectorAll("button[data-f]").forEach(b=>b.setAttribute("aria-pressed",!node&&b.dataset.f===cat));
-    if(nodeBtn){nodeBtn.remove();nodeBtn=null}
-    if(node){nodeBtn=document.createElement("button");nodeBtn.type="button";nodeBtn.className="node";nodeBtn.setAttribute("aria-pressed","true");nodeBtn.textContent=node.t+" ×";nodeBtn.addEventListener("click",()=>applyFilter({}));fbox.append(nodeBtn)}
+    items.forEach(i=>{i.hidden=!(cat==="all"||i.dataset.c.split(" ").includes(cat))});
+    fbox.querySelectorAll("button[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===cat));
     document.getElementById("empty").hidden=[...document.querySelectorAll("#rows li")].some(l=>!l.hidden);
   };
   if(document.startViewTransition&&!reduce)document.startViewTransition(run);else run();
 }
-fbox.addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(b)applyFilter({cat:b.dataset.f})});
+fbox.addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(b)applyFilter(b.dataset.f)});
+
+
+/* görünürlük: kaydırınca beliren bölümler, ekrandaki çizimler oynar */
+const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");revIO.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(x=>revIO.observe(x));
+const caseIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("in",e.isIntersecting)),{threshold:.25});
+document.querySelectorAll(".case").forEach(x=>caseIO.observe(x));
+
+/* fotoğraf: imleci izleyen eğim ve ışık */
+const tilt=document.getElementById("tilt");
+if(tilt&&!reduce&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+  let fr=0;
+  tilt.addEventListener("pointermove",e=>{const r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    cancelAnimationFrame(fr);fr=requestAnimationFrame(()=>{tilt.style.transform=`perspective(1100px) rotateY(${(x-.5)*9}deg) rotateX(${(.5-y)*9}deg)`;tilt.style.setProperty("--gx",x*100+"%");tilt.style.setProperty("--gy",y*100+"%");tilt.classList.add("on")})});
+  tilt.addEventListener("pointerleave",()=>{cancelAnimationFrame(fr);tilt.style.transform="";tilt.classList.remove("on")});
+}
+
+/* menü: bulunduğun bölümü izleyen gösterge */
+const nav=document.getElementById("nav"),ind=document.getElementById("ind"),links=[...nav.querySelectorAll("a")];
+let cur=null;
+const moveTo=a=>{if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+"px";ind.style.transform=`translateX(${a.offsetLeft}px)`};
+links.forEach(a=>{a.addEventListener("mouseenter",()=>moveTo(a));a.addEventListener("mouseleave",()=>moveTo(cur))});
+const spyIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=links.find(a=>a.getAttribute("href")==="#"+e.target.id)||null;links.forEach(a=>a.classList.toggle("act",a===cur));moveTo(cur)}}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section[id], #iletisim").forEach(x=>spyIO.observe(x));
 
 /* CV penceresi, kopyalama */
 const dlg=document.getElementById("cvDlg"),frame=dlg.querySelector("iframe");
