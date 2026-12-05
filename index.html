@@ -1,1470 +1,639 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yiğit Emir Kalabalık — Bilgisayar Teknolojileri Öğrencisi | Portfolyo</title>
-<meta name="description" content="Yiğit Emir Kalabalık — Bilgisayar Teknolojileri öğrencisi. Web uygulamaları (React, Next.js) ve ESP32 tabanlı IoT ürünleri geliştiriyor. UzmanMentor, Nexflow, YemGo. Karabük.">
-<meta name="keywords" content="Yiğit Emir Kalabalık, Yigit Emir Kalabalik, Bilgisayar Teknolojileri, Arduino projeleri, ESP32, gömülü sistemler, Karabük, portfolyo">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yiğit Emir Kalabalık</title>
+<meta name="description" content="Yiğit Emir Kalabalık: web uygulamaları ve ESP32 tabanlı IoT ürünleri geliştiren Bilgisayar Teknolojileri öğrencisi. UzmanMentor, Nexflow, YemGo, FarmGo, AROPS.">
 <meta name="author" content="Yiğit Emir Kalabalık">
 <meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://yigitemirkalabalik.github.io/Kisisel-Web-Sitesi/">
 <link rel="icon" type="image/jpeg" href="assets/profile.jpg">
-<link rel="apple-touch-icon" href="assets/profile.jpg">
-
-<!-- Open Graph -->
+<meta name="theme-color" content="#e4ede6">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Yiğit Emir Kalabalık — Portfolyo">
-<meta property="og:description" content="Web uygulamaları ve ESP32 tabanlı IoT ürünleri geliştiren Bilgisayar Teknolojileri öğrencisi.">
+<meta property="og:title" content="Yiğit Emir Kalabalık">
+<meta property="og:description" content="Web uygulamaları ve ESP32 tabanlı IoT ürünleri geliştiriyorum.">
 <meta property="og:url" content="https://yigitemirkalabalik.github.io/Kisisel-Web-Sitesi/">
 <meta property="og:image" content="https://yigitemirkalabalik.github.io/Kisisel-Web-Sitesi/assets/profile.jpg">
 <meta property="og:locale" content="tr_TR">
-<meta property="profile:first_name" content="Yiğit Emir">
-<meta property="profile:last_name" content="Kalabalık">
-
-<!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Yiğit Emir Kalabalık — Portfolyo">
-<meta name="twitter:description" content="Web uygulamaları ve ESP32 tabanlı IoT ürünleri geliştiren Bilgisayar Teknolojileri öğrencisi.">
-<meta name="twitter:image" content="https://yigitemirkalabalik.github.io/Kisisel-Web-Sitesi/assets/profile.jpg">
-
-<!-- JSON-LD: Person -->
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Yiğit Emir Kalabalık",
-  "url": "https://yigitemirkalabalik.github.io/Kisisel-Web-Sitesi/",
-  "image": "https://yigitemirkalabalik.github.io/Kisisel-Web-Sitesi/assets/profile.jpg",
-  "jobTitle": "Bilgisayar Teknolojileri Öğrencisi",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Karabük",
-    "addressCountry": "TR"
-  },
-  "sameAs": [
-    "https://github.com/yigitemirkalabalik",
-    "https://www.linkedin.com/in/yigitemirkalabalik/"
-  ]
-}
+{"@context":"https://schema.org","@type":"Person","name":"Yiğit Emir Kalabalık","url":"https://yigitemirkalabalik.github.io/Kisisel-Web-Sitesi/","image":"https://yigitemirkalabalik.github.io/Kisisel-Web-Sitesi/assets/profile.jpg","jobTitle":"Bilgisayar Teknolojileri Öğrencisi","address":{"@type":"PostalAddress","addressLocality":"Karabük","addressCountry":"TR"},"sameAs":["https://github.com/yigitemirkalabalik","https://www.linkedin.com/in/yigitemirkalabalik/"]}
 </script>
-
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
- 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ── TEK TEMA — AYDINLIK / LACİVERT-MAVİ ── */
-:root {
-  --bg: #f3f6fb;
-  --border: #e0e7f2;
-  --border-hover: #c9d6ea;
-  --accent: #2955a3;
-  --accent-2: #4f8ff7;
-  --accent-grad: linear-gradient(135deg, var(--accent), var(--accent-2));
-  --accent-rgb: 41,85,163;
-  --accent-fg: #ffffff;
-  --text: #16213a;
-  --text-soft: #566285;
-  --muted: #8b96b8;
-  --card: #ffffff;
-  --card-hover: #f3f7fd;
-  --grid-color: rgba(41,85,163,0.03);
-  --nav-bg: rgba(255,255,255,0.85);
-  --trace-color: #2955a3;
-  --trace-glow: rgba(41,85,163,0.4);
-  --ribbon-dim: rgba(41,85,163,0.06);
-}
- 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
- 
-body {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 400;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+/* VOICE  kendinden emin, sakin; bir mühendisin ürün kataloğu
+   IDEA   sayfa açık renkli bir devre kartı: adaçayı zemin, bakır yollar, beyaz çipler
+   PICTURE girişte çalışan bir şema: Sensörler → ESP32 → Bulut / Yapay zekâ → Arayüz → Kullanıcı; her katman projeleri süzer
+   COLOUR açık adaçayı bantlar, beyaza yakın gövde, koyu yeşil ve bakır vurgu; koyu zemin yok
+   TYPE   Space Grotesk başlıklar + Inter metin
+   LAYOUT laptop: üstte isim ve metin, altında tam genişlik şema; telefonda şema dikey */
+:root{color-scheme:light;
+--bg:#fbfcfa;--ink:#111a15;--ink2:#3c4942;--mut:#617068;--line:#dde5df;--tint:#eef3ef;--card:#ffffff;
+--sage:#e4ede6;--sline:#c7d6cc;--green:#1d5c43;--green2:#174a36;--pcb2:#2c7356;
+--cu:#c8773a;--cu2:#985019;--chip:#9cb5a7;--live:#21a457;--leaf:#3d9a4f;--water:#bfe3f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,44px)}
+h3{font-size:24px;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+:focus-visible{outline:3px solid var(--cu);outline-offset:3px;border-radius:6px}
 
-/* ── ARKAPLAN FOTOĞRAFI (soluk, opsiyonel) ── */
-.bg-photo {
-  position: fixed; inset: 0;
-  background-image: url("assets/bg.jpg");
-  background-size: cover; background-position: center;
-  opacity: 0.05; pointer-events: none; z-index: 0;
-}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{font:600 17px "Space Grotesk",sans-serif;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink2);font-size:15px}
+.top nav a:hover{background:var(--tint);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink2)}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.pri:hover{background:var(--green2);border-color:var(--green2)}
 
-/* ── AMBIENT GLOW (hero arkası, ışık lekeleri) ── */
-.hero-ambient {
-  position: absolute; top: 0; left: 0; right: 0; height: 900px;
-  overflow: hidden; pointer-events: none; z-index: 0;
-}
-.hero-ambient::before, .hero-ambient::after {
-  content: ''; position: absolute; border-radius: 50%; filter: blur(65px);
-}
-.hero-ambient::before {
-  width: 680px; height: 680px; top: -220px; right: -4%;
-  background: radial-gradient(circle, rgba(var(--accent-rgb),0.38), transparent 68%);
-}
-.hero-ambient::after {
-  width: 560px; height: 560px; top: 20px; left: -6%;
-  background: radial-gradient(circle, rgba(79,143,247,0.28), transparent 70%);
-}
-.hero-ambient .amb-blob-3 {
-  content: ''; position: absolute; border-radius: 50%; filter: blur(60px);
-  width: 380px; height: 380px; top: 340px; left: 38%;
-  background: radial-gradient(circle, rgba(140,110,255,0.18), transparent 72%);
-}
-@media (max-width: 700px) {
-  .hero-ambient { height: 620px; }
-  .hero-ambient::before { width: 420px; height: 420px; right: -80px; }
-  .hero-ambient::after { width: 340px; height: 340px; left: -80px; }
-  .hero-ambient .amb-blob-3 { width: 240px; height: 240px; top: 380px; }
-}
+/* hero board */
+.hero{background:var(--sage);position:relative;overflow:hidden;border-bottom:1px solid var(--sline)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(29,92,67,.14) 1px,transparent 1.5px);background-size:22px 22px;pointer-events:none}
+.hero .wrap{position:relative;padding-block:clamp(40px,6vw,72px) 28px}
+.hero-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--ink2);max-width:34em}
+.lead strong{color:var(--ink);font-weight:600}
+.now{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2);margin-bottom:22px}
+.now i{width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgba(33,164,87,.18)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.board-wrap{position:relative;margin-top:40px}
+.board-cap{position:absolute;top:28px;left:0;max-width:300px;font-size:15px;color:var(--ink2)}
+.board-cap b{display:block;color:var(--ink);font:600 18px "Space Grotesk",sans-serif;margin-bottom:4px}
+.board{position:relative;height:330px}
+.board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.board text{font-family:"Space Grotesk",sans-serif}
+.chip{cursor:pointer;outline:none}
+.chip .body{fill:#fff;stroke:var(--chip);stroke-width:1.5;transition:stroke .2s,fill .2s}
+.chip:hover .body,.chip:focus-visible .body{stroke:var(--cu)}
+.chip.on .body{fill:#fff8f1;stroke:var(--cu);stroke-width:2.5}
+.chip .pin{fill:#90a49a}
+.chip.on .pin{fill:var(--cu)}
+.chip .t{fill:var(--ink);font-size:15px;font-weight:600}
+.chip .s{fill:var(--mut);font-size:12.5px}
+.trace{fill:none;stroke:var(--cu);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.via{fill:var(--sage);stroke:var(--cu);stroke-width:2}
+.pulse{fill:var(--cu2)}
+.readout{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-top:1px solid var(--sline);margin-top:18px;padding-top:16px;font-size:15px;color:var(--ink2);min-height:62px}
+.readout b{color:var(--ink);font-weight:600}
+.readout .names{flex:1 1 320px}
+.readout button{all:unset;cursor:pointer;color:var(--cu2);font-weight:600;white-space:nowrap;padding:8px 0}
+.readout button:hover{text-decoration:underline}
 
-/* ── CV ÖNİZLEME MODAL ── */
-.cv-modal {
-  position: fixed; inset: 0; z-index: 5000;
-  display: none; align-items: center; justify-content: center;
-  padding: 32px;
-}
-.cv-modal.open { display: flex; }
-.cv-modal-backdrop {
-  position: absolute; inset: 0;
-  background: rgba(16,25,42,0.55);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  opacity: 0; transition: opacity 0.25s ease;
-}
-.cv-modal.open .cv-modal-backdrop { opacity: 1; }
-.cv-modal-box {
-  position: relative;
-  width: min(760px, 100%);
-  height: min(88vh, 980px);
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  box-shadow: 0 40px 100px rgba(16,25,42,0.35);
-  display: flex; flex-direction: column; overflow: hidden;
-  opacity: 0; transform: translateY(18px) scale(0.98);
-  transition: opacity 0.3s cubic-bezier(.34,1.2,.64,1), transform 0.3s cubic-bezier(.34,1.2,.64,1);
-}
-.cv-modal.open .cv-modal-box { opacity: 1; transform: translateY(0) scale(1); }
-.cv-modal-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 20px; border-bottom: 1px solid var(--border); flex-shrink: 0;
-}
-.cv-modal-title { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; color: var(--text); }
-.cv-modal-actions { display: flex; align-items: center; gap: 10px; }
-.cv-modal-download {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--accent); text-decoration: none; padding: 7px 14px;
-  border: 1px solid var(--border-hover); border-radius: 10px;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.cv-modal-download:hover { background: var(--accent-grad); color: var(--accent-fg); border-color: transparent; }
-.cv-modal-close {
-  width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border-hover);
-  background: none; color: var(--text-soft); cursor: pointer; font-size: 13px;
-  display: flex; align-items: center; justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-.cv-modal-close:hover { background: var(--accent-grad); color: var(--accent-fg); border-color: transparent; }
-.cv-modal-frame { flex: 1; width: 100%; border: none; background: var(--card-hover); }
-@media (max-width: 700px) {
-  .cv-modal { padding: 14px; }
-  .cv-modal-box { height: 90vh; border-radius: 18px; }
-}
+/* sections */
+.sec{padding-block:clamp(56px,8vw,104px)}
+.sec+.sec{border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head p{color:var(--ink2);max-width:36em}
 
- 
-.grid-bg {
-  position: fixed; inset: 0;
-  background-image:
-    linear-gradient(var(--grid-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none; z-index: 0;
-}
- 
-.container {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px;
-  position: relative; z-index: 1;
-}
- 
-/* ════════════════════════════════════════
-   NAVBAR — PCB TRACE STYLE
-════════════════════════════════════════ */
-.navbar {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 500;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-  opacity: 0;
-  animation: navFadeIn 0.6s 1.1s ease forwards;
-}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.photo{border-radius:16px;overflow:hidden;background:var(--tint);aspect-ratio:4/5}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:52% 62%}
+.cap{font-size:14px;color:var(--mut);margin-top:10px}
+.about .txt p{font-size:clamp(18px,1.7vw,21px);line-height:1.6}
+.about .txt p+p{margin-top:16px;font-size:17px;color:var(--ink2)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:32px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--mut)}
+.facts dd{margin:2px 0 0;font-weight:600}
 
-@keyframes navFadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
- 
-.nav-inner {
-  pointer-events: all;
-  background: var(--nav-bg);
-  backdrop-filter: blur(16px) saturate(1.5);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  border: 1px solid var(--border-hover);
-  border-top: none;
-  border-radius: 0 0 16px 16px;
-  display: flex;
-  align-items: stretch;
-  overflow: visible;
-  transition: background 0.35s ease, border-color 0.35s ease;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.2);
-  position: relative;
-}
- 
-.nav-item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  padding: 13px 20px 12px;
-  outline: none;
-  border-right: 1px solid var(--border);
-  overflow: visible;
-  cursor: pointer;
-}
-.nav-item:last-child { border-right: none; }
- 
-.nav-label {
-  font-family: 'Manrope', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-soft);
-  transition: color 0.3s ease;
-  white-space: nowrap;
-  position: relative; z-index: 2;
-}
- 
-.nav-item:hover .nav-label { color: var(--accent); }
- 
-.nav-trace {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 28px;
-  pointer-events: none;
-  overflow: visible;
-  z-index: 3;
-}
- 
-.nav-trace .trace-path {
-  fill: none;
-  stroke: var(--trace-color);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 200;
-  stroke-dashoffset: 200;
-  transition:
-    stroke-dashoffset 0.45s cubic-bezier(.4,0,.2,1),
-    stroke 0.35s ease,
-    filter 0.35s ease;
-  filter: drop-shadow(0 0 0px var(--trace-glow));
-}
- 
-.nav-trace .trace-dot {
-  fill: var(--trace-color);
-  r: 2.5;
-  transform-origin: center;
-  opacity: 0;
-  transition: opacity 0.2s 0.3s ease, fill 0.35s ease, filter 0.35s ease;
-  filter: drop-shadow(0 0 0px var(--trace-glow));
-}
- 
-.nav-item:hover .trace-path {
-  stroke-dashoffset: 0;
-  filter: drop-shadow(0 0 4px var(--trace-glow));
-}
-.nav-item:hover .trace-dot {
-  opacity: 1;
-  filter: drop-shadow(0 0 6px var(--trace-glow));
-}
- 
-.nav-item::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: var(--ribbon-dim);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-  z-index: 1;
-}
-.nav-item:hover::before { opacity: 1; }
- 
-/* ── BIO DROPDOWN ── */
-.nav-bio { position: relative; }
- 
-.bio-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  padding-top: 14px;
-  min-width: 250px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-  z-index: 200;
-}
-.bio-dropdown-card {
-  background: var(--nav-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-hover);
-  border-radius: 16px;
-  padding: 18px 22px;
-  box-shadow: 0 16px 48px rgba(0,0,0,0.22);
-  transform: translateY(-6px);
-  transition: transform 0.25s cubic-bezier(.34,1.4,.64,1);
-}
- 
-.nav-bio.dd-open .bio-dropdown {
-  opacity: 1;
-  pointer-events: all;
-}
-.nav-bio.dd-open .bio-dropdown-card {
-  transform: translateY(0);
-}
- 
-.bio-name {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 600; font-size: 15px;
-  color: var(--text); margin-bottom: 14px;
-  letter-spacing: -0.005em;
-}
- 
-.bio-links { display: flex; flex-direction: column; gap: 2px; }
- 
-.bio-link {
-  display: flex; align-items: center; gap: 10px;
-  text-decoration: none;
-  font-size: 11px; color: var(--text-soft);
-  letter-spacing: 0.04em;
-  transition: color 0.2s ease, padding-left 0.2s ease;
-  padding: 5px 0;
-  border-bottom: 1px solid var(--border);
-}
-.bio-link:last-child { border-bottom: none; }
-.bio-link:hover { color: var(--accent); padding-left: 4px; }
-.bio-link-icon { font-size: 12px; opacity: 0.55; flex-shrink: 0; display: flex; align-items: center; }
-.bio-link-icon svg { width: 12px; height: 12px; fill: currentColor; }
-.bio-link-btn {
-  background: none; border: none; border-bottom: 1px solid var(--border);
-  width: 100%; text-align: left; cursor: pointer;
-  font-family: 'Manrope', sans-serif;
-}
- 
-/* ── GENERIC NAV DROPDOWN ── */
-.nav-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  padding-top: 14px;
-  min-width: 210px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-  z-index: 200;
-}
-.nav-dropdown-card {
-  background: var(--nav-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-hover);
-  border-radius: 16px;
-  padding: 16px 20px;
-  box-shadow: 0 16px 48px rgba(0,0,0,0.22);
-  transform: translateY(-6px);
-  transition: transform 0.25s cubic-bezier(.34,1.4,.64,1);
-}
-.nav-item:nth-child(2) .nav-dropdown { left: 0; transform: translateX(0); }
-.nav-item:nth-child(2) .nav-dropdown-card { transform: translateY(-6px); }
-.nav-item:last-child   .nav-dropdown { left: auto; right: 0; transform: translateX(0); }
-.nav-item:last-child   .nav-dropdown-card { transform: translateY(-6px); }
- 
-.nav-item.dd-open .nav-dropdown {
-  opacity: 1;
-  pointer-events: all;
-}
-.nav-item.dd-open .nav-dropdown-card {
-  transform: translateY(0);
-}
-.nav-item:nth-child(2).dd-open .nav-dropdown-card,
-.nav-item:last-child.dd-open .nav-dropdown-card { transform: translateY(0); }
- 
-.nd-label {
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 10px;
-  opacity: 0.75;
-}
-.nd-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 11px;
-  color: var(--text-soft);
-  letter-spacing: 0.02em;
-  transition: color 0.2s ease;
-}
-.nd-row:last-child { border-bottom: none; }
-.nd-dot {
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-  opacity: 0.5;
-}
-.nd-text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nd-meta { font-size: 9px; letter-spacing: 0.08em; color: var(--muted); flex-shrink: 0; }
-.nd-blurb { font-size: 11px; line-height: 1.75; color: var(--text-soft); letter-spacing: 0.02em; }
-.nd-blurb em { font-style: normal; color: var(--accent); opacity: 0.85; }
- 
-/* ── HERO ── */
-.hero {
-  min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
-  justify-content: center; padding: 100px 0 60px; position: relative;
-}
-.hero-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 48px; flex-wrap: wrap;
-  position: relative; z-index: 1;
-}
-.hero-text { flex: 1 1 380px; min-width: 280px; position: relative; }
-.hero-monogram {
-  position: absolute; top: -0.28em; left: -0.04em;
-  font-family: 'Manrope', sans-serif; font-weight: 800;
-  font-size: clamp(120px, 16vw, 220px); line-height: 1;
-  color: transparent; -webkit-text-stroke: 1.5px rgba(var(--accent-rgb),0.14);
-  letter-spacing: -0.04em;
-  pointer-events: none; z-index: -1; user-select: none;
-  white-space: nowrap;
-}
-.hero-photo-frame {
-  position: relative;
-  flex-shrink: 0;
-  width: clamp(260px, 30vw, 400px);
-  margin-left: auto;
-}
-.hero-photo-frame::before {
-  content: '';
-  position: absolute; inset: 0;
-  transform: translate(18px, 18px) rotate(3deg);
-  background: var(--accent-grad);
-  border-radius: 26px;
-  opacity: 0.85;
-  z-index: 0;
-}
-.hero-photo-card {
-  position: relative; z-index: 1;
-  flex-shrink: 0;
-  width: 100%;
-  border-radius: 26px;
-  box-shadow: 0 46px 90px -16px rgba(var(--accent-rgb),0.42), 0 20px 45px rgba(16,25,42,0.28), 0 4px 14px rgba(16,25,42,0.16);
-  opacity: 0; animation: fadeUp 0.7s 0.15s forwards;
-}
-.hero-photo {
-  width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
-  border-radius: 26px; display: block;
-  background: var(--card-hover);
-}
-.hero-tag {
-  display: inline-flex; align-items: center; gap: 9px;
-  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 28px; opacity: 0;
-  animation: fadeUp 0.6s 0.2s forwards;
-  position: relative; z-index: 1;
-}
-.hero-tag-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent-grad);
-  box-shadow: 0 0 0 0 rgba(var(--accent-rgb),0.55);
-  animation: statusPulse 2.2s ease-in-out infinite;
-  flex-shrink: 0;
-}
-@keyframes statusPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(var(--accent-rgb),0.55); }
-  70%  { box-shadow: 0 0 0 8px rgba(var(--accent-rgb),0); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb),0); }
-}
- 
-.hero-name {
-  font-family: 'Manrope', sans-serif; font-weight: 800;
-  font-size: clamp(46px, 7.5vw, 92px); line-height: 1.0;
-  letter-spacing: -0.035em; margin-bottom: 32px;
-  opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
-  position: relative; z-index: 1;
-}
-.hero-name .line1 { display: block; color: var(--text); }
-.hero-name .line2 {
-  display: block;
-  background: var(--accent-grad);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: var(--accent);
-}
- 
-.hero-desc {
-  font-size: 14px; line-height: 1.9; color: var(--text-soft);
-  max-width: 480px; margin-bottom: 48px; opacity: 0;
-  animation: fadeUp 0.7s 0.5s forwards;
-}
-.hero-links {
-  display: flex; gap: 14px; flex-wrap: wrap; opacity: 0;
-  animation: fadeUp 0.7s 0.65s forwards;
-}
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
-  padding: 12px 22px; border: 1px solid var(--border-hover); color: var(--text);
-  background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.25s ease;
-  position: relative; overflow: hidden;
-  border-radius: 12px;
-}
-.btn::before {
-  content: ''; position: absolute; inset: 0;
-  background: var(--accent-grad); transform: translateX(-101%);
-  transition: transform 0.3s cubic-bezier(.645,.045,.355,1); z-index: -1;
-}
-.btn:hover::before { transform: translateX(0); }
-.btn:hover { color: var(--accent-fg); border-color: var(--accent); box-shadow: 0 8px 22px rgba(var(--accent-rgb),0.25); }
- 
-.hero-scroll {
-  position: absolute; bottom: 40px; left: 0;
-  display: flex; align-items: center; gap: 12px;
-  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--muted); opacity: 0; animation: fadeUp 0.7s 0.9s forwards;
-}
-.scroll-line {
-  width: 40px; height: 1px; background: var(--muted);
-  animation: scrollPulse 2s ease-in-out infinite;
-}
-@keyframes scrollPulse {
-  0%, 100% { width: 40px; opacity: 0.4; }
-  50% { width: 70px; opacity: 1; }
-}
- 
-/* ── SECTIONS ── */
-section { padding: 80px 0; border-top: 1px solid var(--border); }
-.section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 52px; }
-.section-num { font-size: 11px; color: var(--accent); letter-spacing: 0.2em; transition: color 0.35s ease; }
-.section-title { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.01em; }
- 
-/* ── ÖZET ── */
-.about-text { font-size: 15px; line-height: 2; color: var(--text-soft); max-width: 680px; }
-.about-text strong { color: var(--text); font-weight: 600; }
- 
-/* ── PROJELER ── */
-.projects-carousel { position: relative; }
-.carousel-nav { display: flex; gap: 10px; justify-content: flex-end; margin-bottom: 20px; }
-.carousel-btn {
-  width: 40px; height: 40px; border-radius: 12px;
-  border: 1px solid var(--border-hover); background: var(--card);
-  color: var(--text); font-size: 17px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.carousel-btn:hover { background: var(--accent-grad); color: var(--accent-fg); border-color: transparent; box-shadow: 0 8px 20px rgba(var(--accent-rgb),0.25); }
-.carousel-btn:disabled { opacity: 0.35; cursor: default; }
-.carousel-btn:disabled:hover { background: var(--card); color: var(--text); border-color: var(--border-hover); box-shadow: none; }
-.projects-grid {
-  display: flex; gap: 20px;
-  overflow: hidden; scroll-behavior: smooth;
-  padding-bottom: 4px; scrollbar-width: none;
-}
-.projects-grid::-webkit-scrollbar { display: none; }
-.project-card {
-  flex: 0 0 calc((100% - 40px) / 3);
-  background: var(--card); padding: 34px;
-  border: 1px solid var(--border); border-radius: 18px;
-  box-shadow: 0 4px 18px rgba(22,33,58,0.04);
-  transition: background 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  position: relative; overflow: hidden;
-}
-.project-card::before {
-  content: ''; position: absolute; top: 0; left: 0;
-  width: 0; height: 3px; background: var(--accent-grad);
-  border-radius: 18px 18px 0 0;
-  transition: width 0.3s ease;
-}
-.project-card:hover { background: var(--card-hover); border-color: var(--border-hover); box-shadow: 0 12px 32px rgba(var(--accent-rgb),0.1); }
-.project-card:hover::before { width: 100%; }
- 
-.project-card.more-card {
-  flex: 0 0 calc((100% - 40px) / 3);
-  background: transparent; border: 1px dashed var(--border-hover);
-  border-radius: 18px;
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; padding: 28px 34px;
-  box-shadow: none;
-}
-.project-card.more-card::before { display: none; }
-.project-card.more-card:hover { background: transparent; transform: none; box-shadow: none; }
- 
-.more-dots { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-.more-dots span {
-  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-  animation: dotPulse 1.6s ease-in-out infinite;
-}
-.more-dots span:nth-child(2) { animation-delay: 0.25s; }
-.more-dots span:nth-child(3) { animation-delay: 0.5s; }
-@keyframes dotPulse {
-  0%, 100% { opacity: 0.2; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.5); }
-}
-.more-text { font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 600; color: var(--text-soft); }
-.more-sub { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
- 
-.project-num { font-size: 10px; color: var(--muted); letter-spacing: 0.15em; margin-bottom: 18px; }
-.project-title { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 17px; margin-bottom: 11px; letter-spacing: -0.005em; color: var(--text); }
-.project-desc { font-size: 13px; line-height: 1.8; color: var(--text-soft); margin-bottom: 22px; }
-.project-link {
-  font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--accent); text-decoration: none;
-  border-bottom: 1px solid rgba(var(--accent-rgb),0.3); padding-bottom: 2px;
-  transition: border-color 0.2s, color 0.3s ease;
-}
-.project-link:hover { border-color: var(--accent); }
-.project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
-.tag {
-  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--muted); background: var(--bg); border: 1px solid var(--border);
-  padding: 4px 11px; transition: border-color 0.2s, background 0.3s ease;
-  border-radius: 999px;
-}
- 
-/* ── SKILLS ── */
-.skills-label { font-size: 12px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 36px; }
-.skill-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-.skill-item {
-  background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-  padding: 26px; display: flex; gap: 18px; align-items: flex-start;
-  box-shadow: 0 4px 18px rgba(22,33,58,0.04);
-  transition: background 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-.skill-item:hover { background: var(--card-hover); border-color: var(--border-hover); box-shadow: 0 12px 30px rgba(var(--accent-rgb),0.1); transform: translateY(-2px); }
-.skill-icon {
-  flex-shrink: 0; width: 44px; height: 44px; border-radius: 13px;
-  background: var(--accent-grad);
-  display: flex; align-items: center; justify-content: center;
-}
-.skill-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; }
-.skill-body { flex: 1; min-width: 0; }
-.skill-name { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px; color: var(--text); display: block; margin-bottom: 10px; }
-.skill-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.skill-chips .tag { margin: 0; }
-.skill-proof { font-size: 12.5px; line-height: 1.7; color: var(--text-soft); }
- 
-/* ── EDUCATION ── */
-.edu-stack { display: flex; flex-direction: column; gap: 16px; }
-.edu-card {
-  background: var(--card); padding: 30px 34px;
-  border: 1px solid var(--border); border-radius: 18px;
-  box-shadow: 0 4px 18px rgba(22,33,58,0.04);
-  display: flex; justify-content: space-between; align-items: flex-start;
-  gap: 40px; transition: background 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-.edu-card:hover { background: var(--card-hover); box-shadow: 0 12px 32px rgba(var(--accent-rgb),0.1); transform: translateY(-2px); }
-.edu-dept { font-size: 11px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; transition: color 0.35s ease; }
-.edu-school { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 17px; margin-bottom: 5px; letter-spacing: -0.005em; color: var(--text); }
-.edu-note { font-size: 12px; color: var(--muted); }
-.edu-year { font-size: 12px; color: var(--muted); white-space: nowrap; text-align: right; margin-top: 4px; }
-.edu-badge {
-  display: inline-block;
-  background: rgba(var(--accent-rgb),0.08); border: 1px solid rgba(var(--accent-rgb),0.25);
-  color: var(--accent); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
-  padding: 5px 13px; margin-top: 14px; border-radius: 999px;
-  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
-}
- 
-/* ── FOOTER ── */
-footer {
-  border-top: 1px solid var(--border); padding: 40px 0;
-  display: flex; justify-content: space-between; align-items: center;
-  font-size: 12px; color: var(--muted);
-}
-.footer-links { display: flex; gap: 20px; }
-.footer-links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
-.footer-links a:hover { color: var(--accent); }
- 
-/* ── ANIMATIONS ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-/* ── RESPONSIVE ── */
-@media (max-width: 980px) {
-  .project-card, .project-card.more-card { flex: 0 0 calc((100% - 20px) / 2); }
-}
-@media (max-width: 700px) {
-  .navbar { justify-content: flex-start; left: 0; right: 0; }
-  .nav-inner {
-    width: 100%; max-width: 100vw;
-    overflow-x: auto; -webkit-overflow-scrolling: touch;
-    border-radius: 0 0 14px 14px; justify-content: flex-start;
-    scrollbar-width: none;
-  }
-  .nav-inner::-webkit-scrollbar { display: none; }
-  .hero-inner { flex-direction: column-reverse; gap: 32px; }
-  .hero-photo-frame { width: 220px; margin-left: 0; }
-  .hero-monogram { font-size: 80px; top: -0.22em; }
-  .project-card, .project-card.more-card { flex: 0 0 88%; }
-  .skill-list { grid-template-columns: 1fr; }
-  .edu-card { flex-direction: column; gap: 8px; }
-  .edu-year { text-align: left; }
-  footer { flex-direction: column; gap: 20px; text-align: center; }
-  .hero-name { font-size: clamp(36px, 11vw, 60px); }
-  .nav-item { padding: 11px 13px 10px; flex-shrink: 0; }
-  .nav-label { font-size: 9px; letter-spacing: 0.09em; }
-  .bio-dropdown { left: 0; transform: translateX(0); }
-  .bio-dropdown-card { transform: translateY(-6px); }
-  .nav-bio.dd-open .bio-dropdown-card { transform: translateY(0); }
-  .nav-item:nth-child(2) .nav-dropdown,
-  .nav-item:last-child .nav-dropdown { left: 0; right: auto; transform: translateX(0); }
-  .nav-dropdown, .bio-dropdown { max-width: calc(100vw - 32px); }
-  .nav-dropdown-card, .bio-dropdown-card { max-width: calc(100vw - 32px); }
-  .container { padding: 0 18px; }
-  .project-card, .edu-card { padding: 24px; }
-  .skill-item { padding: 20px; }
-}
-@media (max-width: 380px) {
-  .container { padding: 0 14px; }
-  .hero-links .btn { padding: 11px 16px; font-size: 11px; }
-  .project-card, .edu-card { padding: 18px; }
-  .skill-item { padding: 16px; flex-direction: column; }
-  .skill-icon { margin-bottom: 4px; }
-}
+/* experience */
+.xp article{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:8px 40px;padding-block:28px;border-top:1px solid var(--line)}
+.xp article:last-child{border-bottom:1px solid var(--line)}
+.when{font:600 17px "Space Grotesk",sans-serif;color:var(--cu2);white-space:nowrap}
+.xp h3{margin-bottom:4px}
+.role{color:var(--ink2);margin-bottom:12px}
+.xp ul{margin:0;padding-left:20px;color:var(--ink2);display:grid;gap:6px}
+.xp li strong{color:var(--ink)}
 
-/* ── YETENEK GRAFİĞİ (proje ağırlığına göre) ── */
-.skills-chart {
-  background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-  padding: 30px 34px 26px; margin-bottom: 28px;
-  box-shadow: 0 4px 18px rgba(22,33,58,0.04);
-}
-.skills-chart-head {
-  display: flex; justify-content: space-between; align-items: baseline;
-  margin-bottom: 26px; gap: 12px; flex-wrap: wrap;
-}
-.skills-chart-title {
-  font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; color: var(--text);
-}
-.skills-chart-sub {
-  font-size: 10.5px; letter-spacing: 0.08em; color: var(--muted);
-}
-.chart-body { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
-.chart-donut-wrap { position: relative; width: 180px; height: 180px; flex-shrink: 0; margin: 0 auto; }
-.chart-donut-wrap svg { width: 100%; height: 100%; display: block; }
-.chart-donut-wrap circle { transition: stroke-dasharray 1s cubic-bezier(.16,1,.3,1); }
-.chart-center {
-  position: absolute; inset: 0; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; pointer-events: none;
-}
-.chart-center-num { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 32px; color: var(--text); line-height: 1; }
-.chart-center-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
-.chart-legend { list-style: none; flex: 1 1 260px; min-width: 220px; display: flex; flex-direction: column; gap: 16px; }
-.chart-legend-item { display: flex; gap: 11px; align-items: flex-start; }
-.chart-legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
-.chart-legend-name { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 13px; color: var(--text); }
-.chart-legend-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-.chart-legend-meta strong { color: var(--accent); font-weight: 700; }
-.chart-legend-projects { font-size: 11px; color: var(--text-soft); margin-top: 4px; line-height: 1.6; }
-.skills-chart-note {
-  margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border);
-  font-size: 11.5px; line-height: 1.7; color: var(--text-soft);
-}
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:500 15px Inter,sans-serif;cursor:pointer}
+.filters button:hover{border-color:var(--ink2);color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters .node{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.case:nth-of-type(even) .art{order:-1}
+.art{background:var(--sage);border-radius:18px;aspect-ratio:520/380;overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:14px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.status.live i{background:var(--live);box-shadow:0 0 0 4px rgba(33,164,87,.18)}
+.status.act i{background:var(--cu)}
+.case h3{font-size:clamp(28px,3vw,36px);margin-bottom:12px}
+.case p{color:var(--ink2);font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 22px}
+.meta span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--ink2)}
+.go{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--cu2);text-decoration:none;min-height:44px}
+.go:hover{text-decoration:underline}
+.soon{color:var(--mut);font-size:15px}
+.more{margin-top:clamp(36px,5vw,64px)}
+.more h3{font-size:22px;margin-bottom:12px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:minmax(140px,220px) minmax(0,1fr) auto;gap:6px 28px;align-items:baseline;padding:18px 4px;border-bottom:1px solid var(--line)}
+.rows .n{font:600 18px "Space Grotesk",sans-serif}
+.rows .d{color:var(--ink2)}
+.rows .d small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.rows a.go,.rows .soon{white-space:nowrap}
+[hidden]{display:none!important}
+.empty{padding:24px 0;color:var(--mut)}
 
+/* skills, edu */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.skill{background:var(--tint);border-radius:16px;padding:24px}
+.skill h3{font-size:19px;margin-bottom:14px}
+.skill ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.skill li{display:flex;align-items:center;gap:10px}
+.skill li::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--cu);flex:none}
+.skill p{margin-top:16px;font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
+.list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.list b{font-weight:600}
+.list span{color:var(--ink2);grid-column:1}
+.list time{color:var(--mut);white-space:nowrap;grid-row:1;grid-column:2;font-variant-numeric:tabular-nums}
 
-/* ── 2026-12 DÜZENLEME: okunabilirlik ve düzen ── */
-.hero { min-height: auto; padding: 150px 0 96px; }
-.hero-photo { aspect-ratio: 1080 / 1001; }
-.hero-photo-frame { width: clamp(280px, 34vw, 460px); }
-.hero-desc { font-size: 17px; line-height: 1.7; max-width: 520px; margin-bottom: 36px; }
-.hero-tag { letter-spacing: 0.06em; text-transform: none; font-size: 13px; }
-.btn { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
-.btn-primary { background: var(--accent-grad); color: var(--accent-fg); border-color: transparent; }
-section { padding: 72px 0; }
-.section-header { margin-bottom: 32px; }
-.section-num { display: none; }
-.section-title { font-size: 32px; font-weight: 700; }
-.about-text { font-size: 17px; line-height: 1.75; max-width: 760px; }
-.carousel-nav { display: none; }
-.projects-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; overflow: visible; }
-.project-card { grid-column: span 2; padding: 26px; display: flex; flex-direction: column; }
-.project-card:nth-child(-n+4) { grid-column: span 3; padding: 32px; }
-.project-card:nth-child(-n+4) .project-title { font-size: 21px; }
-.project-card:nth-child(-n+4) .project-desc { font-size: 15px; }
-.project-num { display: none; }
-.project-desc { font-size: 14px; line-height: 1.65; margin-bottom: 18px; }
-.project-link { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; align-self: flex-start; }
-a.project-link[href="#"] { color: var(--muted); border-bottom: none; pointer-events: none; font-weight: 500; }
-.project-tags { margin-top: auto; padding-top: 18px; }
-.tag { text-transform: none; letter-spacing: 0; font-size: 12px; }
-.skill-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.skill-proof { font-size: 13px; }
-.edu-card { padding: 24px 30px; }
-.edu-dept { letter-spacing: 0.04em; text-transform: none; font-size: 13px; font-weight: 600; }
-.edu-note { font-size: 14px; line-height: 1.6; color: var(--text-soft); max-width: 720px; }
-.edu-year { font-size: 13px; }
-.edu-badge { letter-spacing: 0.04em; text-transform: none; font-size: 12px; }
-#basarilar .edu-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-#basarilar .edu-card { padding: 22px 26px; }
-@media (max-width: 980px) {
-  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-card, .project-card:nth-child(-n+4) { grid-column: span 1; }
+/* contact */
+.contact{background:var(--sage);border-top:1px solid var(--sline)}
+.contact .wrap{padding-block:clamp(56px,8vw,96px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.contact h2{font-size:clamp(36px,5vw,60px)}
+.contact p{color:var(--ink2);margin-top:16px;font-size:18px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}
+.mail a{font:600 clamp(18px,2.2vw,24px) "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.links{border-top:1px solid var(--sline)}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--sline);text-decoration:none;font-size:17px;min-height:44px}
+.links a:hover{color:var(--cu2)}
+.links a span{color:var(--mut);font-size:15px}
+.copied{color:var(--cu2);font-size:14px;min-width:6em}
+footer{background:var(--sage);color:var(--mut);font-size:14px;border-top:1px solid var(--sline)}
+footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* CV dialog */
+dialog{width:min(920px,94vw);height:min(90vh,1100px);padding:0;border:0;border-radius:16px;background:var(--card);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:rgba(17,26,21,.4)}
+dialog .bar{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line)}
+dialog .bar b{margin-right:auto}
+dialog iframe{width:100%;height:calc(100% - 65px);border:0;background:var(--tint)}
+
+/* illustration strokes */
+.ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lt{fill:none;stroke:var(--chip);stroke-width:1.5}
+.pg{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.tf{fill:var(--tint)}
+.ik{fill:var(--ink)}
+.mu{fill:#c3cfc8}
+.gn{fill:var(--pcb2)}
+.cuf{fill:var(--cu)}
+.cus{fill:none;stroke:var(--cu);stroke-width:2.5;stroke-linecap:round}
+.art text{font-family:"Space Grotesk",sans-serif;font-size:14px;fill:var(--ink)}
+.art .w{fill:#fff}
+
+@media (max-width:1000px){
+.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+.top nav a.opt{display:none}
 }
-@media (max-width: 700px) {
-  .hero { padding: 96px 0 56px; }
-  .hero-inner { flex-direction: column; align-items: flex-start; }
-  .hero-photo-frame { width: min(300px, 82vw); margin-left: 0; }
-  section { padding: 52px 0; }
-  .section-title { font-size: 26px; }
-  .about-text, .hero-desc { font-size: 16px; }
-  .projects-grid, .skill-list, #basarilar .edu-stack { grid-template-columns: 1fr; }
-  .project-card:nth-child(-n+4) { padding: 24px; }
-  .project-card:nth-child(-n+4) .project-title { font-size: 19px; }
+@media (max-width:760px){
+.hero-head,.about,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.board-wrap{margin-top:28px}
+.board-cap{position:static;margin-bottom:26px}
+.board{height:520px}
+.top nav{display:none}
+.top .btn{margin-left:auto}
+.case,.case:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+.case .art,.case:nth-of-type(even) .art{order:-1}
+.xp article{grid-template-columns:minmax(0,1fr)}
+.rows li{grid-template-columns:minmax(0,1fr) auto}
+.rows .d{grid-column:1/-1;grid-row:2}
+.about .photo{max-width:420px}
 }
+@media (max-width:520px){
+.skills,.facts{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<!-- Admin panelinin okuyup yazdığı standart kategori listesi. Elle düzenleme: JSON dizisi. -->
-<script type="application/json" id="category-data">["Yapay Zeka & Otomasyon","Web Geliştirme","Donanım & Gömülü Sistemler","Tasarım & Medya","Dosya Yönetimi & Organizasyon"]</script>
- 
-<div class="bg-photo"></div>
-<div class="grid-bg"></div>
-<div class="hero-ambient"><div class="amb-blob-3"></div></div>
- 
-<!-- ── CV ÖNİZLEME MODAL ── -->
-<div class="cv-modal" id="cvModal">
-  <div class="cv-modal-backdrop" id="cvModalBackdrop"></div>
-  <div class="cv-modal-box">
-    <div class="cv-modal-header">
-      <span class="cv-modal-title">CV Önizleme</span>
-      <div class="cv-modal-actions">
-        <a href="assets/CV.pdf" download="yigitemirkalabalikcv.pdf" class="cv-modal-download">İndir ↓</a>
-        <button type="button" class="cv-modal-close" id="cvModalClose" aria-label="Kapat">✕</button>
-      </div>
-    </div>
-    <iframe src="assets/CV.pdf" class="cv-modal-frame" title="CV Önizleme">
-      Tarayıcın PDF önizlemeyi desteklemiyor — <a href="assets/CV.pdf">buradan indirebilirsin</a>.
-    </iframe>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Yiğit Emir Kalabalık</a>
+    <nav aria-label="Bölümler">
+      <a href="#hakkimda" class="opt">Hakkımda</a>
+      <a href="#deneyim">Deneyim</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#beceriler" class="opt">Beceriler</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <button class="btn pri" type="button" data-cv>CV</button>
   </div>
-</div>
+</header>
 
-<!-- ── NAVBAR ── -->
-<nav class="navbar" id="navbar">
-  <div class="nav-inner" id="navInner">
- 
-    <div class="nav-item nav-bio" tabindex="0" role="link" aria-label="Başa dön">
-      <span class="nav-label">Biyografi</span>
-      <div class="bio-dropdown">
-        <div class="bio-dropdown-card">
-        <div class="bio-name">Yiğit Emir Kalabalık</div>
-        <div class="bio-links">
-          <button type="button" class="bio-link bio-link-btn" id="cvOpenBtn2">
-            <span class="bio-link-icon">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-            </span> CV Önizle
-          </button>
-          <a href="https://github.com/yigitemirkalabalik" target="_blank" rel="noopener noreferrer" class="bio-link">
-            <span class="bio-link-icon">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </span> GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/yigitemirkalabalik/" target="_blank" rel="noopener noreferrer" class="bio-link">
-            <span class="bio-link-icon">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </span> LinkedIn
-          </a>
-          <a href="tel:+905301293537" class="bio-link">
-            <span class="bio-link-icon">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-            </span> 0530 129 35 37
-          </a>
-          <a href="mailto:yigitemirkalabalik0@gmail.com" class="bio-link">
-            <span class="bio-link-icon">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            </span> yigitemirkalabalik0@gmail.com
-          </a>
-        </div>
+<main>
+<section class="hero" aria-labelledby="isim">
+  <div class="wrap">
+    <div class="hero-head">
+      <div>
+        <p class="now"><i></i>Şu an NOVAHUN'da ürün geliştiriyor</p>
+        <h1 id="isim">Yiğit Emir Kalabalık</h1>
+      </div>
+      <div>
+        <p class="lead">Web uygulamaları ve ESP32 tabanlı IoT ürünleri geliştiriyorum. Sensörden arayüze kadar her katmanda çalışıyorum. Karabük Teknokent'te ekiple geliştirdiğimiz <strong>UzmanMentor</strong> yayında.</p>
+        <div class="cta">
+          <a class="btn pri" href="#projeler">Projeleri gör</a>
+          <button class="btn" type="button" data-cv>CV'yi aç</button>
+          <a class="btn" href="https://github.com/yigitemirkalabalik" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/yigitemirkalabalik/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
     </div>
- 
-    <a href="#ozet" class="nav-item" data-section="ozet" tabindex="0">
-      <span class="nav-label">Özet</span>
-      <div class="nav-dropdown">
-        <div class="nav-dropdown-card">
-        <div class="nd-label">Hakkında</div>
-        <p class="nd-blurb"><em>Ar-Ge</em> ve ürün geliştirme odaklı öğrenci.<br>Web uygulamaları ve IoT ürünleri.</p>
-        </div>
-      </div>
-    </a>
-    <a href="#deneyim" class="nav-item" data-section="deneyim" tabindex="0">
-      <span class="nav-label">Deneyim</span>
-      <div class="nav-dropdown">
-        <div class="nav-dropdown-card">
-        <div class="nd-label">Deneyim</div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">NOVAHUN</span><span class="nd-meta">2026—</span></div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">Karabük Teknokent</span><span class="nd-meta">Staj</span></div>
-        </div>
-      </div>
-    </a>
-    <a href="#projeler" class="nav-item" data-section="projeler" tabindex="0">
-      <span class="nav-label">Projeler</span>
-      <div class="nav-dropdown">
-        <div class="nav-dropdown-card">
-        <div class="nd-label">13 Proje · öne çıkanlar</div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">UzmanMentor</span><span class="nd-meta">Web</span></div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">Nexflow</span><span class="nd-meta">Web</span></div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">YemGo</span><span class="nd-meta">ESP32</span></div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">FarmGo</span><span class="nd-meta">AI</span></div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">AROPS</span><span class="nd-meta">Robotik</span></div>
-        </div>
-      </div>
-    </a>
-    <a href="#yetenekler" class="nav-item" data-section="yetenekler" tabindex="0">
-      <span class="nav-label">Yetenekler</span>
-      <div class="nav-dropdown">
-        <div class="nav-dropdown-card">
-        <div class="nd-label">Teknolojiler</div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">Web Geliştirme</span><span class="nd-meta">React</span></div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">Gömülü Sistemler</span><span class="nd-meta">ESP32</span></div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">Yapay Zekâ &amp; Veri</span><span class="nd-meta">Python</span></div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">Tasarım &amp; Sunum</span><span class="nd-meta">3D</span></div>
-        </div>
-      </div>
-    </a>
-    <a href="#egitim" class="nav-item" data-section="egitim" tabindex="0">
-      <span class="nav-label">Eğitim</span>
-      <div class="nav-dropdown">
-        <div class="nav-dropdown-card">
-        <div class="nd-label">Okullar</div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">Safranbolu Şefik Yılmaz Dizdar MYO</span><span class="nd-meta">2025—</span></div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">Karabük MTAL</span><span class="nd-meta">2023—25</span></div>
-        <div class="nd-row"><span class="nd-dot"></span><span class="nd-text">Halil Rıfat Paşa MTAL</span><span class="nd-meta">2021—23</span></div>
-        </div>
-      </div>
-    </a>
- 
+    <div class="board-wrap"><p class="board-cap"><b>Çalıştığım katmanlar</b>Bir katman seç, onu kullanan projeler aşağıda listelensin.</p>
+    <div class="board" id="board" role="group" aria-label="Çalıştığım katmanlar. Bir katman seçince onu kullanan projeler listelenir."><svg id="boardSvg"></svg></div></div>
+    <div class="readout" aria-live="polite">
+      <span class="names" id="readNames"></span>
+      <button type="button" id="readGo">Projelerde göster →</button>
+    </div>
   </div>
-</nav>
- 
-<div class="container">
- 
-  <!-- HERO -->
-  <section class="hero" id="hero" style="border-top:none;">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <p class="hero-tag"><span class="hero-tag-dot"></span>Ar-Ge ve ürün geliştirme · Karabük</p>
-        <h1 class="hero-name">
-          <span class="line1">Yiğit Emir</span>
-          <span class="line2">Kalabalık</span>
-        </h1>
-        <p class="hero-desc" id="hero-desc">
-          Bilgisayar Teknolojileri öğrencisiyim. Web uygulamaları ve ESP32 tabanlı IoT ürünleri geliştiriyorum. Karabük Teknokent'te geliştirdiğimiz UzmanMentor platformu yayında.
-        </p>
-        <div class="hero-links">
-          <button type="button" class="btn btn-primary" id="cvOpenBtn1">CV'yi görüntüle</button>
-          <a href="https://github.com/yigitemirkalabalik" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/yigitemirkalabalik/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn ↗</a>
-          <a href="mailto:yigitemirkalabalik0@gmail.com" class="btn">E-posta</a>
-        </div>
-      </div>
-      <div class="hero-photo-frame">
-        <div class="hero-photo-card">
-          <img src="assets/profile.jpg" alt="Yiğit Emir Kalabalık" class="hero-photo" id="hero-photo"
-               onerror="this.closest('.hero-photo-frame').style.display='none';">
-        </div>
-      </div>
+</section>
+
+<section class="sec" id="hakkimda">
+  <div class="wrap about">
+    <figure style="margin:0">
+      <div class="photo"><img src="assets/profile.jpg" alt="Yiğit Emir Kalabalık, Karabük Teknokent'te" width="1080" height="1001"></div>
+      <figcaption class="cap">Karabük Teknokent, 2026</figcaption>
+    </figure>
+    <div class="txt">
+      <h2 style="margin-bottom:24px">Hakkımda</h2>
+      <p>Gerçek kullanıcı ihtiyaçlarından yola çıkarak ürün geliştiriyorum. Bir fikri önce çalışan bir prototipe, sonra insanların kullandığı bir ürüne dönüştürmeyi seviyorum.</p>
+      <p>Web tarafında React ve Next.js ile platformlar, donanım tarafında ESP32 ve Arduino ile sensörlü otomasyon sistemleri geliştiriyorum. Karabük Teknokent stajımdan sonra NOVAHUN'un kurucu ekibinde yazılım ve donanım projeleri üzerinde çalışıyorum.</p>
+      <dl class="facts">
+        <div><dt>Eğitim</dt><dd>Bilgisayar Teknolojileri, Önlisans</dd></div>
+        <div><dt>Şu an</dt><dd>NOVAHUN, Karabük Teknokent</dd></div>
+        <div><dt>Konum</dt><dd>Karabük</dd></div>
+        <div><dt>Yabancı dil</dt><dd>İngilizce, B1</dd></div>
+      </dl>
     </div>
-  </section>
- 
-  <!-- ÖZET -->
-  <section id="ozet">
-    <div class="section-header reveal">
-      <span class="section-num">01</span>
-      <h2 class="section-title">Özet</h2>
-    </div>
-    <p class="about-text reveal" id="about-text">
-      Gerçek kullanıcı ihtiyaçlarından yola çıkarak ürün geliştiriyorum. Web tarafında React ve Next.js ile platformlar, donanım tarafında ESP32 ve Arduino ile sensörlü otomasyon sistemleri tasarlıyorum. Karabük Teknokent stajımda ekiple geliştirdiğimiz <strong>UzmanMentor</strong> yayına alındı. Şu an <strong>NOVAHUN</strong> ekibinde yazılım ve donanım projeleri geliştiriyorum. Fikri prototipe, prototipi kullanılan bir ürüne dönüştürmek istiyorum.
-    </p>
-  </section>
- 
-  <!-- DENEYİM -->
-  <section id="deneyim">
-    <div class="section-header reveal">
-      <span class="section-num">02</span>
-      <h2 class="section-title">Deneyim</h2>
-    </div>
-    <div class="edu-stack" id="deneyim-stack">
-      <div class="edu-card reveal">
+  </div>
+</section>
+
+<section class="sec" id="deneyim">
+  <div class="wrap">
+    <div class="sec-head"><h2>Deneyim</h2></div>
+    <div class="xp">
+      <article>
+        <div class="when">Ağu 2026 – Devam</div>
         <div>
-          <div class="edu-dept">Kurucu Ekip Üyesi – Yazılım ve Teknoloji</div>
-          <div class="edu-school">NOVAHUN · Karabük Teknokent</div>
-          <div class="edu-note">Yazılım ve donanım ürünlerinin tasarım ve geliştirme süreçlerinde görev alıyorum.</div>
-          <div class="edu-badge">▶ Devam Ediyor</div>
+          <h3>NOVAHUN, Karabük Teknokent</h3>
+          <p class="role">Kurucu ekip üyesi, yazılım ve teknoloji</p>
+          <ul><li>Yazılım ve donanım ürünlerinin tasarım ve geliştirme süreçlerinde görev alıyorum.</li></ul>
         </div>
-        <div class="edu-year">Ağustos 2026 — Günümüz</div>
-      </div>
-      <div class="edu-card reveal">
+      </article>
+      <article>
+        <div class="when">Haz – Ağu 2026</div>
         <div>
-          <div class="edu-dept">Stajyer – Yazılım ve Ürün Geliştirme</div>
-          <div class="edu-school">Karabük Teknokent</div>
-          <div class="edu-note">UzmanMentor platformunu ekiple geliştirdim; proje uzmanmentor.com olarak yayına alındı. FarmGo'yu sıfırdan tasarlayıp sundum. Girişimcilik eğitimlerine katıldım.</div>
+          <h3>Karabük Teknokent</h3>
+          <p class="role">Stajyer, yazılım ve ürün geliştirme</p>
+          <ul>
+            <li><strong>UzmanMentor:</strong> Mentör ve danışanları buluşturan platformu ekiple geliştirdim. Proje uzmanmentor.com olarak yayına alındı, staj sonrasında da iş birliğine devam ettim.</li>
+            <li><strong>FarmGo:</strong> Yapay zekâ destekli topraksız tarım platformunu sıfırdan tasarlayıp sundum.</li>
+            <li>Girişimcilik eğitimlerine katıldım.</li>
+          </ul>
         </div>
-        <div class="edu-year">Haziran — Ağustos 2026</div>
-      </div>
+      </article>
     </div>
-  </section>
-  <!-- PROJELER -->
-  <section id="projeler">
-    <div class="section-header reveal">
-      <span class="section-num">03</span>
-      <h2 class="section-title">Projeler</h2>
-    </div>
-    <div class="projects-carousel">
-      <div class="carousel-nav">
-        <button class="carousel-btn" id="prevProj" aria-label="Önceki projeler">‹</button>
-        <button class="carousel-btn" id="nextProj" aria-label="Sonraki projeler">›</button>
+  </div>
+</section>
+
+<section class="sec" id="projeler">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projeler</h2>
+      <div class="filters" role="group" aria-label="Projeleri süz" id="filters">
+        <button type="button" data-f="all" aria-pressed="true">Tümü</button>
+        <button type="button" data-f="web" aria-pressed="false">Web</button>
+        <button type="button" data-f="hw" aria-pressed="false">Donanım</button>
+        <button type="button" data-f="ai" aria-pressed="false">Yapay zekâ</button>
       </div>
-      <div class="projects-grid" id="projects-grid">
-      <div class="project-card reveal" data-category="Web Geliştirme">
-        <div class="project-num">P / 001</div>
-        <div class="project-title">UzmanMentor</div>
-        <p class="project-desc">Mentörleri danışanlarla buluşturan; eğitim, randevu ve yatırımcı–girişimci ağı yönetimi sunan platform. Karabük Teknokent'te ekiple geliştirildi ve yayına alındı.</p>
-        <a href="https://uzmanmentor.com" target="_blank" rel="noopener noreferrer" class="project-link" >Siteyi Aç →</a>
-        <div class="project-tags"><span class="tag">React</span><span class="tag">Next.js</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Web Geliştirme">
-        <div class="project-num">P / 002</div>
-        <div class="project-title">Nexflow</div>
-        <p class="project-desc">Şirketler ve ekipler için proje, görev, dosya ve not yönetimini tek panelde toplayan, AI asistanlı yönetim uygulaması.</p>
-        <a href="https://nexflow-six-tau.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link" >Siteyi Aç →</a>
-        <div class="project-tags"><span class="tag">Web</span><span class="tag">AI asistan</span><span class="tag">Proje yönetimi</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Donanım &amp; Gömülü Sistemler">
-        <div class="project-num">P / 003</div>
-        <div class="project-title">YemGo</div>
-        <p class="project-desc">ESP32 tabanlı, zamanlanmış ve sensör destekli otomatik balık ve tavuk yemliği. Ar-Ge'si ve satışı sürüyor.</p>
-        <a href="https://github.com/yigitemirkalabalik/YemGo" target="_blank" rel="noopener noreferrer" class="project-link" >GitHub'da İncele →</a>
-        <div class="project-tags"><span class="tag">ESP32</span><span class="tag">Otomasyon</span><span class="tag">Donanım</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Yapay Zeka &amp; Otomasyon">
-        <div class="project-num">P / 004</div>
-        <div class="project-title">FarmGo</div>
-        <p class="project-desc">Yapay zekâ destekli otonom tarım ve topraksız üretim optimizasyon platformu. Karabük Teknokent stajında sıfırdan tasarlandı.</p>
-        <a href="https://github.com/yigitemirkalabalik/FarmGo" target="_blank" rel="noopener noreferrer" class="project-link" >GitHub'da İncele →</a>
-        <div class="project-tags"><span class="tag">Makine öğrenmesi</span><span class="tag">Sanal sensör</span><span class="tag">IoT</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Donanım &amp; Gömülü Sistemler">
-        <div class="project-num">P / 005</div>
-        <div class="project-title">AROPS – Endüstriyel Robot Kol</div>
-        <p class="project-desc">Endüstriyel robot kollarda operasyon, görev ve uç değişimini hızlandırıp doğruluğunu artırmayı hedefleyen mekatronik proje. Geliştirme sürüyor.</p>
-        <a href="#"  class="project-link">Bağlantı yakında</a>
-        <div class="project-tags"><span class="tag">Mekatronik</span><span class="tag">Robotik</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Web Geliştirme">
-        <div class="project-num">P / 006</div>
-        <div class="project-title">Rifer</div>
-        <p class="project-desc">Araç bakım ve işlem kayıtlarıyla araç sahipleri ve işletmeler için güvenilir bir ortam sunmayı amaçlayan platform.</p>
-        <a href="#"  class="project-link">Bağlantı yakında</a>
-        <div class="project-tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Yapay Zeka &amp; Otomasyon">
-        <div class="project-num">P / 007</div>
-        <div class="project-title">Natural Hafıza</div>
-        <p class="project-desc">Yapay zekâ destekli YKS çalışma platformu; ilerleme ve grafik takibi.</p>
-        <a href="https://yigitemirkalabalik.github.io/Natural-Hafiza/" target="_blank" rel="noopener noreferrer" class="project-link" >Siteyi Aç →</a>
-        <div class="project-tags"><span class="tag">AI</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Donanım &amp; Gömülü Sistemler">
-        <div class="project-num">P / 008</div>
-        <div class="project-title">Vigilant-X Karakol</div>
-        <p class="project-desc">Sınır karakollarını teknolojik donanımla güçlendirme fikrinin AI destekli, radar ve sensörlü Arduino prototipi.</p>
-        <a href="#"  class="project-link">Bağlantı yakında</a>
-        <div class="project-tags"><span class="tag">Arduino</span><span class="tag">Radar</span><span class="tag">Sensör</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Web Geliştirme">
-        <div class="project-num">P / 009</div>
-        <div class="project-title">RandevuKap</div>
-        <p class="project-desc">Kurs eğitmenleri ve öğrencileri arasında randevu planlamasını kolaylaştıran, Firebase tabanlı web uygulaması.</p>
-        <a href="https://github.com/yigitemirkalabalik/Direksiyon.git" target="_blank" rel="noopener noreferrer" class="project-link" >GitHub'da İncele →</a>
-        <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">Firebase</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Yapay Zeka &amp; Otomasyon">
-        <div class="project-num">P / 010</div>
-        <div class="project-title">Mindeal</div>
-        <p class="project-desc">Duygu durumunu takip edip istatistik çıkaran mental sağlık AI prototipi. Sağlıkfest 2024 finalisti.</p>
-        <a href="https://yigitemirkalabalik.github.io/Mindeal/" target="_blank" rel="noopener noreferrer" class="project-link" >Siteyi Aç →</a>
-        <div class="project-tags"><span class="tag">AI</span><span class="tag">Veri analizi</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Yapay Zeka &amp; Otomasyon">
-        <div class="project-num">P / 011</div>
-        <div class="project-title">Quizzy</div>
-        <p class="project-desc">Seçilen konu, dil ve zorlukta yapay zekâyla soru üreten, oyunla öğrenme sitesi.</p>
-        <a href="https://github.com/yigitemirkalabalik/Quizzy" target="_blank" rel="noopener noreferrer" class="project-link" >GitHub'da İncele →</a>
-        <div class="project-tags"><span class="tag">AI</span><span class="tag">Oyun</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Donanım &amp; Gömülü Sistemler">
-        <div class="project-num">P / 012</div>
-        <div class="project-title">İtfaiye Aracı</div>
-        <p class="project-desc">RFID girişli; gaz, alev, park ve ışık sensörlü Arduino itfaiye aracı.</p>
-        <a href="https://github.com/yigitemirkalabalik/Itfaiye.git" target="_blank" rel="noopener noreferrer" class="project-link" >GitHub'da İncele →</a>
-        <div class="project-tags"><span class="tag">Arduino</span><span class="tag">C++</span><span class="tag">RFID</span></div>
-      </div>
-      <div class="project-card reveal" data-category="Donanım &amp; Gömülü Sistemler">
-        <div class="project-num">P / 013</div>
-        <div class="project-title">El Konsolu</div>
-        <p class="project-desc">ESP32 ile mini oyunlar oynatan, tamamen özel tasarlanmış el konsolu.</p>
-        <a href="https://github.com/yigitemirkalabalik/Konsol" target="_blank" rel="noopener noreferrer" class="project-link" >GitHub'da İncele →</a>
-        <div class="project-tags"><span class="tag">ESP32</span><span class="tag">Gömülü</span><span class="tag">Oyun</span></div>
-      </div>
-    </div>
-    </div>
-  </section>
- 
-  <!-- SKİLLS -->
-  <section id="yetenekler">
-    <div class="section-header reveal">
-      <span class="section-num">04</span>
-      <h2 class="section-title">Yetenekler</h2>
     </div>
 
-    <ul class="skill-list" id="skill-list">
-      <li class="skill-item reveal">
-        <span class="skill-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-        <div class="skill-body">
-          <span class="skill-name">Web Geliştirme</span>
-          <div class="skill-chips"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">HTML / CSS</span><span class="tag">PHP</span><span class="tag">Firebase</span><span class="tag">Vercel</span></div>
-          <p class="skill-proof">Kullandığım projeler: UzmanMentor, Nexflow, Rifer, RandevuKap</p>
-        </div>
-      </li>
-      <li class="skill-item reveal">
-        <span class="skill-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
-        <div class="skill-body">
-          <span class="skill-name">Gömülü Sistemler &amp; Donanım</span>
-          <div class="skill-chips"><span class="tag">ESP32</span><span class="tag">Arduino</span><span class="tag">C / C++</span><span class="tag">Sensörler</span><span class="tag">RFID</span><span class="tag">Prototipleme</span></div>
-          <p class="skill-proof">Kullandığım projeler: YemGo, AROPS, Vigilant-X, İtfaiye Aracı, El Konsolu</p>
-        </div>
-      </li>
-      <li class="skill-item reveal">
-        <span class="skill-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>
-        <div class="skill-body">
-          <span class="skill-name">Yapay Zekâ &amp; Veri</span>
-          <div class="skill-chips"><span class="tag">Python</span><span class="tag">Yapay zekâ entegrasyonu</span><span class="tag">Veri analizi</span></div>
-          <p class="skill-proof">Kullandığım projeler: FarmGo, Nexflow, Mindeal, Quizzy</p>
-        </div>
-      </li>
-      <li class="skill-item reveal">
-        <span class="skill-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
-        <div class="skill-body">
-          <span class="skill-name">Tasarım &amp; Sunum</span>
-          <div class="skill-chips"><span class="tag">3D tasarım</span><span class="tag">Afiş ve logo</span><span class="tag">Video kurgu</span><span class="tag">Ürün sunumu</span></div>
-          <p class="skill-proof">Kullandığım projeler: Proje tanıtımları ve Teknokent sunumları</p>
-        </div>
-      </li>
-    </ul>
-  </section>
- 
-  <!-- EĞİTİM -->
-  <section id="egitim">
-    <div class="section-header reveal">
-      <span class="section-num">05</span>
-      <h2 class="section-title">Eğitim</h2>
-    </div>
-    <div class="edu-stack" id="edu-stack">
-      <div class="edu-card reveal">
-        <div>
-          <div class="edu-dept">Bilgisayar Teknolojileri</div>
-          <div class="edu-school">Safranbolu Şefik Yılmaz Dizdar MYO</div>
-          <div class="edu-note">Meslek Yüksekokulu — Önlisans</div>
-          <div class="edu-badge">▶ Devam Ediyor</div>
-        </div>
-        <div class="edu-year">2025 — Günümüz</div>
+    <div id="cases">
+    <article class="case" data-k="uzmanmentor" data-c="web" style="view-transition-name:p-uzman">
+      <div>
+        <p class="status live"><i></i>Yayında</p>
+        <h3>UzmanMentor</h3>
+        <p>Mentörleri danışanlarla buluşturan platform: eğitim ve randevu yönetimi, yatırımcı ve girişimci ağı. Karabük Teknokent'te ekiple geliştirildi ve Teknokent bünyesinde yayına alındı.</p>
+        <div class="meta"><span>React</span><span>Next.js</span><span>Ekip projesi</span><span>2026</span></div>
+        <a class="go" href="https://uzmanmentor.com" target="_blank" rel="noopener">uzmanmentor.com →</a>
       </div>
-      <div class="edu-card reveal">
-        <div>
-          <div class="edu-dept">Mesleki Eğitim</div>
-          <div class="edu-school">Karabük MTAL</div>
-          <div class="edu-note">Mesleki ve Teknik Anadolu Lisesi</div>
-          
-        </div>
-        <div class="edu-year">2023 — 2025</div>
+      <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Mentör ve danışan profilleri ile haftalık randevu takvimi">
+        <rect x="30" y="30" width="460" height="320" rx="14" class="pg"/>
+        <path d="M30 64H490" class="lt"/>
+        <circle cx="52" cy="47" r="5" class="mu"/><circle cx="68" cy="47" r="5" class="mu"/><circle cx="84" cy="47" r="5" class="mu"/>
+        <rect x="112" y="38" width="180" height="18" rx="9" class="tf"/><text x="124" y="51" style="font-size:11px">uzmanmentor.com</text>
+        <rect x="48" y="84" width="146" height="72" rx="10" class="tf"/><circle cx="78" cy="120" r="17" class="gn"/><rect x="104" y="108" width="72" height="8" rx="4" class="ik"/><rect x="104" y="124" width="50" height="7" rx="3.5" class="mu"/>
+        <rect x="48" y="168" width="146" height="72" rx="10" class="tf"/><circle cx="78" cy="204" r="17" class="cuf"/><rect x="104" y="192" width="64" height="8" rx="4" class="ik"/><rect x="104" y="208" width="56" height="7" rx="3.5" class="mu"/>
+        <rect x="48" y="252" width="146" height="72" rx="10" class="tf" opacity=".55"/>
+        <text x="216" y="96" style="font-weight:600">Haftalık program</text>
+        <g id="cal"></g>
+        <path d="M194 140C238 140 262 197 322 197" class="cus" stroke-dasharray="5 6"/>
+      </svg></div>
+    </article>
+
+    <article class="case" data-k="nexflow" data-c="web ai" style="view-transition-name:p-nexflow">
+      <div>
+        <p class="status live"><i></i>Yayında</p>
+        <h3>Nexflow</h3>
+        <p>Şirketler ve ekipler için proje, görev, dosya ve not yönetimini tek panelde toplayan yönetim uygulaması. Yerleşik AI asistan, bu içeriklerin düzenlenmesine ve yönetimine yardım ediyor.</p>
+        <div class="meta"><span>Web uygulaması</span><span>AI asistan</span><span>2026</span></div>
+        <a class="go" href="https://nexflow-six-tau.vercel.app" target="_blank" rel="noopener">Uygulamayı aç →</a>
       </div>
-      <div class="edu-card reveal">
-        <div>
-          <div class="edu-dept">Mesleki Eğitim</div>
-          <div class="edu-school">Halil Rıfat Paşa MTAL</div>
-          <div class="edu-note">Mesleki ve Teknik Anadolu Lisesi</div>
-          
-        </div>
-        <div class="edu-year">2021 — 2023</div>
+      <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Üç sütunlu görev panosu ve AI asistan baloncuğu">
+        <rect x="30" y="30" width="460" height="320" rx="14" class="pg"/>
+        <path d="M92 31V349" class="lt"/>
+        <circle cx="61" cy="62" r="12" class="gn"/><rect x="51" y="96" width="20" height="20" rx="5" class="mu"/><rect x="51" y="128" width="20" height="20" rx="5" class="mu"/><rect x="51" y="160" width="20" height="20" rx="5" class="mu"/>
+        <g id="kanban"></g>
+        <rect x="292" y="262" width="178" height="68" rx="16" class="gn"/>
+        <path d="M316 284l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" class="w"/>
+        <rect x="340" y="282" width="108" height="8" rx="4" class="w" opacity=".9"/><rect x="340" y="298" width="76" height="8" rx="4" class="w" opacity=".55"/>
+      </svg></div>
+    </article>
+
+    <article class="case" data-k="yemgo" data-c="hw" style="view-transition-name:p-yemgo">
+      <div>
+        <p class="status act"><i></i>Ar-Ge ve satış sürüyor</p>
+        <h3>YemGo</h3>
+        <p>ESP32 tabanlı otomatik balık ve tavuk yemliği. Besleme saatleri programlanıyor, sensörler sayesinde cihaz kendi kendine çalışıyor. Şu an hem cihaz geliştirmesi hem tanıtımı sürüyor ve müşteri talebi alıyoruz.</p>
+        <div class="meta"><span>ESP32</span><span>C / C++</span><span>Sensörler</span><span>2026</span></div>
+        <a class="go" href="https://github.com/yigitemirkalabalik/YemGo" target="_blank" rel="noopener">GitHub'da incele →</a>
+      </div>
+      <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="ESP32 kartlı otomatik yemlik cihazı ve besleme saatleri">
+        <path d="M150 352H400" class="ln"/>
+        <path d="M178 62H322L296 150H204Z" class="pg"/>
+        <g id="pellets"></g>
+        <rect x="196" y="150" width="108" height="118" rx="12" class="gn"/>
+        <rect x="214" y="170" width="72" height="56" rx="5" style="fill:#0f2a1f"/>
+        <rect x="226" y="180" width="48" height="36" rx="3" style="fill:#d4dad6"/>
+        <path d="M232 186h6v6h6v-6h6v6h6v-6h6" style="fill:none;stroke:#0f2a1f;stroke-width:1.6"/>
+        <text x="236" y="210" style="font-size:10px;font-weight:700;fill:#0f2a1f">ESP32</text>
+        <circle cx="216" cy="248" r="5" class="cuf"/><text x="228" y="252" class="w" style="font-size:12px">YemGo</text>
+        <rect x="240" y="268" width="20" height="22" class="ik"/>
+        <circle cx="250" cy="304" r="4" class="cuf"/><circle cx="246" cy="318" r="4" class="ik"/><circle cx="254" cy="330" r="4" class="cuf"/>
+        <path d="M196 340Q250 362 304 340Z" class="pg"/>
+        <path d="M316 166a22 22 0 0 1 22 22M316 152a36 36 0 0 1 36 36" class="cus"/>
+        <circle cx="420" cy="118" r="46" class="pg"/>
+        <path d="M420 118V90M420 118l18 10" class="ln"/><circle cx="420" cy="118" r="4" class="ik"/>
+        <text x="372" y="194">08:00</text><text x="428" y="194">18:00</text>
+        <text x="372" y="214" style="font-size:12px;fill:var(--mut)">besleme saatleri</text>
+      </svg></div>
+    </article>
+
+    <article class="case" data-k="farmgo" data-c="hw ai" style="view-transition-name:p-farmgo">
+      <div>
+        <p class="status"><i></i>Prototip ve sunum</p>
+        <h3>FarmGo</h3>
+        <p>Yapay zekâ destekli otonom tarım ve topraksız üretim optimizasyon platformu. Sanal sensörler ve makine öğrenmesiyle üretim ortamını izleyip koşulları iyileştirmeyi hedefliyor. Karabük Teknokent stajında sıfırdan tasarlandı.</p>
+        <div class="meta"><span>Makine öğrenmesi</span><span>Sanal sensör</span><span>IoT</span><span>2026</span></div>
+        <a class="go" href="https://github.com/yigitemirkalabalik/FarmGo" target="_blank" rel="noopener">GitHub'da incele →</a>
+      </div>
+      <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Topraksız tarım kanalında bitkiler, sensör ve ölçüm grafiği">
+        <rect x="300" y="36" width="186" height="116" rx="12" class="pg"/>
+        <text x="316" y="62" style="font-weight:600">pH 6,2</text><text x="400" y="62" style="font-weight:600">EC 1,8</text>
+        <path d="M316 132L346 120L372 124L398 104L424 108L452 84L470 80" class="cus"/>
+        <path d="M316 136H470" class="lt"/>
+        <g id="plants"></g>
+        <rect x="36" y="236" width="420" height="50" rx="25" class="pg"/>
+        <path d="M44 268Q80 258 116 268T188 268T260 268T332 268T404 268T448 266V278Q440 284 420 284H64Q44 284 44 270Z" style="fill:var(--water)"/>
+        <rect x="462" y="170" width="10" height="96" rx="4" class="cuf"/><path d="M467 170V142Q467 128 452 128" class="cus"/>
+        <path d="M60 330H460" class="lt"/>
+      </svg></div>
+    </article>
+
+    <article class="case" data-k="arops" data-c="hw" style="view-transition-name:p-arops">
+      <div>
+        <p class="status act"><i></i>Geliştiriliyor</p>
+        <h3>AROPS</h3>
+        <p>Endüstriyel robot kollarda operasyonlar, görevler ve uçlar arasındaki geçişleri hızlandırmayı ve bu geçişlerin doğruluğunu artırmayı hedefleyen mekatronik proje.</p>
+        <div class="meta"><span>Mekatronik</span><span>Robotik</span><span>2026</span></div>
+        <span class="soon">Bağlantı yakında</span>
+      </div>
+      <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Uç değiştirebilen endüstriyel robot kol ve takım rafı">
+        <path d="M40 342H480" class="ln"/>
+        <rect x="70" y="312" width="130" height="30" rx="6" class="ik"/>
+        <rect x="104" y="276" width="62" height="38" rx="8" class="gn"/>
+        <path d="M135 282L214 160" style="stroke:var(--pcb2);stroke-width:30;stroke-linecap:round"/>
+        <path d="M214 160L330 136" style="stroke:var(--pcb2);stroke-width:24;stroke-linecap:round"/>
+        <circle cx="135" cy="282" r="19" class="pg"/><circle cx="135" cy="282" r="6" class="ik"/>
+        <circle cx="214" cy="160" r="17" class="pg"/><circle cx="214" cy="160" r="5" class="ik"/>
+        <circle cx="330" cy="136" r="14" class="pg"/>
+        <rect x="342" y="118" width="14" height="36" rx="3" class="cuf"/>
+        <path d="M356 124h18v8h-10M356 148h18v-8h-10" class="ln"/>
+        <path d="M352 168A130 130 0 0 1 418 244" class="cus" stroke-dasharray="6 7"/>
+        <text x="390" y="186" style="font-size:13px">uç değişimi</text>
+        <rect x="380" y="252" width="116" height="10" rx="3" class="ik"/>
+        <rect x="392" y="262" width="22" height="16" rx="3" class="cuf"/><path d="M396 278v18h4v-12h6v12h4v-18" class="ln"/>
+        <rect x="428" y="262" width="22" height="16" rx="3" class="cuf"/><path d="M439 278v14l-5 8h10l-5-8" class="ln"/>
+        <rect x="464" y="262" width="22" height="16" rx="3" class="cuf"/><path d="M475 278v10M463 300a12 9 0 0 1 24 0Z" class="ln"/>
+      </svg></div>
+    </article>
+    </div>
+
+    <div class="more">
+      <h3>Diğer projeler</h3>
+      <ul class="rows" id="rows">
+        <li data-k="rotus" data-c="web" style="view-transition-name:p-rotus"><span class="n">Rötuş</span><span class="d">Tarayıcıda çalışan ücretsiz fotoğraf düzenleyici.<small>Web</small></span><a class="go" href="https://rotusfotoeditor.vercel.app" target="_blank" rel="noopener">Aç →</a></li>
+        <li data-k="randevukap" data-c="web" style="view-transition-name:p-randevu"><span class="n">RandevuKap</span><span class="d">Kurs eğitmenleri ve öğrencileri için Firebase tabanlı randevu sistemi.<small>JavaScript, Firebase</small></span><a class="go" href="https://randevukap.vercel.app" target="_blank" rel="noopener">Aç →</a></li>
+        <li data-k="rifer" data-c="web" style="view-transition-name:p-rifer"><span class="n">Rifer</span><span class="d">Araç bakım ve işlem kayıtlarıyla araç sahipleri ve işletmeler için güvenilir bir ortam sunmayı amaçlayan platform.<small>React, Next.js, TypeScript</small></span><span class="soon">Yakında</span></li>
+        <li data-k="natural" data-c="web ai" style="view-transition-name:p-natural"><span class="n">Natural Hafıza</span><span class="d">Yapay zekâ destekli YKS çalışma, ilerleme ve grafik takibi platformu.<small>AI, HTML, CSS</small></span><a class="go" href="https://yigitemirkalabalik.github.io/Natural-Hafiza/" target="_blank" rel="noopener">Aç →</a></li>
+        <li data-k="vigilant" data-c="hw ai" style="view-transition-name:p-vigilant"><span class="n">Vigilant-X</span><span class="d">Sınır karakolları için AI destekli, radar ve sensörlü güvenlik prototipi.<small>Arduino, radar, sensörler</small></span><span class="soon">Yakında</span></li>
+        <li data-k="mindeal" data-c="ai" style="view-transition-name:p-mindeal"><span class="n">Mindeal</span><span class="d">Duygu durumunu takip edip istatistik çıkaran mental sağlık AI prototipi. Sağlıkfest 2024 finalisti.<small>AI, veri analizi</small></span><a class="go" href="https://yigitemirkalabalik.github.io/Mindeal/" target="_blank" rel="noopener">Aç →</a></li>
+        <li data-k="quizzy" data-c="web ai" style="view-transition-name:p-quizzy"><span class="n">Quizzy</span><span class="d">Seçilen konu, dil ve zorlukta yapay zekâyla soru üreten, oyunla öğrenme sitesi.<small>AI, oyun</small></span><a class="go" href="https://github.com/yigitemirkalabalik/Quizzy" target="_blank" rel="noopener">GitHub →</a></li>
+        <li data-k="itfaiye" data-c="hw" style="view-transition-name:p-itfaiye"><span class="n">İtfaiye Aracı</span><span class="d">RFID girişli; gaz, alev, park ve ışık sensörlü Arduino aracı.<small>Arduino, C++, RFID</small></span><a class="go" href="https://github.com/yigitemirkalabalik/Itfaiye" target="_blank" rel="noopener">GitHub →</a></li>
+        <li data-k="konsol" data-c="hw" style="view-transition-name:p-konsol"><span class="n">El Konsolu</span><span class="d">ESP32 ile mini oyunlar oynatan, tamamen özel tasarlanmış el konsolu.<small>ESP32, gömülü yazılım</small></span><a class="go" href="https://github.com/yigitemirkalabalik/Konsol" target="_blank" rel="noopener">GitHub →</a></li>
+      </ul>
+      <p class="empty" id="empty" hidden>Bu filtrede başka proje yok.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="beceriler">
+  <div class="wrap">
+    <div class="sec-head"><h2>Beceriler</h2><p>Her biri yukarıdaki projelerde kullanıldı.</p></div>
+    <div class="skills">
+      <div class="skill"><h3>Web</h3><ul><li>React, Next.js</li><li>TypeScript, JavaScript</li><li>HTML, CSS, PHP</li><li>Firebase, Vercel</li></ul><p>UzmanMentor, Nexflow, Rifer, RandevuKap</p></div>
+      <div class="skill"><h3>Gömülü sistemler</h3><ul><li>ESP32, Arduino</li><li>C / C++</li><li>Sensörler, RFID</li><li>Donanım prototipleme</li></ul><p>YemGo, AROPS, Vigilant-X, El Konsolu</p></div>
+      <div class="skill"><h3>Yapay zekâ ve veri</h3><ul><li>Python</li><li>Yapay zekâ entegrasyonu</li><li>Veri analizi</li></ul><p>FarmGo, Nexflow, Mindeal, Quizzy</p></div>
+      <div class="skill"><h3>Tasarım ve sunum</h3><ul><li>3D tasarım</li><li>Afiş ve logo</li><li>Video kurgu</li><li>Ürün sunumu</li></ul><p>Proje tanıtımları ve Teknokent sunumları</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap two">
+    <div>
+      <h2>Eğitim</h2>
+      <ul class="list">
+        <li><b>Safranbolu Şefik Yılmaz Dizdar MYO</b><time>2025 – Devam</time><span>Bilgisayar Teknolojileri, Önlisans</span></li>
+        <li><b>Karabük MTAL</b><time>2023 – 2025</time><span>Bilişim Teknolojileri</span></li>
+        <li><b>Halil Rıfat Paşa MTAL</b><time>2021 – 2023</time><span>Bilişim Teknolojileri</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Başarılar</h2>
+      <ul class="list">
+        <li><b>Sağlıkfest, finalist</b><time>2024</time><span>Mindeal, AI destekli duygu durumu takibi</span></li>
+        <li><b>TeknoKarabük, yarışmacı</b><time>2025</time><span>Mindeal ve robot projeleri</span></li>
+        <li><b>Karabük Bilim Şenliği</b><time>2024, 2025</time><span>Robot Kol ve Mindeal ile proje sergisi</span></li>
+        <li><b>İş Yeri Açma Belgesi</b><time>2025</time><span>Bilişim Teknolojileri</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="iletisim">
+  <div class="wrap">
+    <div>
+      <h2>Bir proje, staj ya da iş fırsatı için yazın.</h2>
+      <div class="mail">
+        <a href="mailto:yigitemirkalabalik0@gmail.com">yigitemirkalabalik0@gmail.com</a>
+        <button class="btn" type="button" id="copy">Kopyala</button>
+        <span class="copied" id="copied" aria-live="polite"></span>
       </div>
     </div>
-  </section>
- 
- 
-  <!-- BAŞARILAR -->
-  <section id="basarilar">
-    <div class="section-header reveal">
-      <span class="section-num">06</span>
-      <h2 class="section-title">Başarılar ve Sertifikalar</h2>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/yigitemirkalabalik/" target="_blank" rel="noopener">LinkedIn <span>/in/yigitemirkalabalik</span></a>
+      <a href="https://github.com/yigitemirkalabalik" target="_blank" rel="noopener">GitHub <span>/yigitemirkalabalik</span></a>
+      <a href="tel:+905301293537">Telefon <span>0530 129 35 37</span></a>
+      <a href="assets/CV.pdf" download="Yigit_Emir_Kalabalik_CV.pdf">CV <span>PDF indir</span></a>
     </div>
-    <div class="edu-stack">
-      <div class="edu-card reveal"><div><div class="edu-dept">Finalist</div><div class="edu-school">Sağlıkfest</div><div class="edu-note">Mindeal – AI destekli duygu durumu takip prototipi</div></div><div class="edu-year">2024</div></div>
-      <div class="edu-card reveal"><div><div class="edu-dept">Yarışmacı</div><div class="edu-school">TeknoKarabük</div><div class="edu-note">Mindeal ve robot projeleri</div></div><div class="edu-year">2025</div></div>
-      <div class="edu-card reveal"><div><div class="edu-dept">Proje sergisi</div><div class="edu-school">Karabük Bilim Şenliği</div><div class="edu-note">Robot Kol, Mindeal</div></div><div class="edu-year">2024, 2025</div></div>
-      <div class="edu-card reveal"><div><div class="edu-dept">Sertifika</div><div class="edu-school">İş Yeri Açma Belgesi</div><div class="edu-note">Bilişim Teknolojileri</div></div><div class="edu-year">2025</div></div>
-    </div>
-  </section>
-  <!-- FOOTER -->
-  <footer>
-    <span>© 2026 Yiğit Emir Kalabalık</span>
-    <div class="footer-links">
-      <a href="https://github.com/yigitemirkalabalik" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/yigitemirkalabalik/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="mailto:yigitemirkalabalik0@gmail.com">E-posta</a>
-    </div>
-  </footer>
- 
-</div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Yiğit Emir Kalabalık</span><span>Karabük</span></div></footer>
+
+<dialog id="cvDlg" aria-label="CV önizleme">
+  <div class="bar"><b>CV</b><a class="btn" href="assets/CV.pdf" download="Yigit_Emir_Kalabalik_CV.pdf">İndir</a><button class="btn" type="button" id="cvClose">Kapat</button></div>
+  <iframe title="CV" data-src="assets/CV.pdf"></iframe>
+</dialog>
 
 <script>
-/* ── NAV DROPDOWNS (hover grubu — imleç üzerindeyken açık kalır,
-   başka menüye geçince öncekini anında kapatır) ── */
-(function() {
-  const groups = [];
-  document.querySelectorAll('.nav-item').forEach(trigger => {
-    const dropdown = trigger.querySelector('.nav-dropdown, .bio-dropdown');
-    if (!dropdown) return;
-    groups.push({ trigger, dropdown, closeTimer: null });
-  });
+{
+const NS="http://www.w3.org/2000/svg";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 
-  function closeNow(g) {
-    clearTimeout(g.closeTimer);
-    g.trigger.classList.remove('dd-open');
-  }
-  function openGroup(g) {
-    groups.forEach(other => { if (other !== g) closeNow(other); });
-    clearTimeout(g.closeTimer);
-    g.trigger.classList.add('dd-open');
-  }
-  function scheduleClose(g) {
-    clearTimeout(g.closeTimer);
-    g.closeTimer = setTimeout(() => g.trigger.classList.remove('dd-open'), 200);
-  }
+/* illüstrasyonlardaki tekrar eden ayrıntılar */
+const cal=document.getElementById("cal");
+["Pzt","Sal","Çar","Per","Cum"].forEach((d,i)=>{const t=el("text",{x:216+i*54,y:122,style:"font-size:12px;fill:var(--mut)"},cal);t.textContent=d;
+  for(let r=0;r<4;r++){const hot=i===2&&r===1,busy=i===4&&r===2;
+    el("rect",{x:216+i*54,y:132+r*46,width:46,height:38,rx:7,class:hot?"gn":busy?"pg":"tf",...(busy?{style:"stroke:var(--cu)"}:{})},cal);
+    if(hot){const t=el("text",{x:221+i*54,y:156+r*46,class:"w",style:"font-size:12px;font-weight:600"},cal);t.textContent="14:00"}}});
+const kb=document.getElementById("kanban");
+[["Yapılacak",3],["Sürüyor",2],["Bitti",2]].forEach(([h,n],c)=>{const x=110+c*122;const t=el("text",{x,y:62,style:"font-weight:600;font-size:13px"},kb);t.textContent=h;
+  for(let i=0;i<n;i++){const y=78+i*58;el("rect",{x,y,width:110,height:48,rx:8,class:"tf"},kb);el("rect",{x:x+10,y:y+12,width:70,height:7,rx:3.5,class:"ik"},kb);el("rect",{x:x+10,y:y+27,width:48,height:6,rx:3,class:"mu"},kb);
+    if(c===2)el("circle",{cx:x+94,cy:y+16,r:5,style:"fill:var(--live)"},kb)}});
+const drag=el("g",{transform:"translate(196 200) rotate(-5)"},kb);el("rect",{x:4,y:6,width:110,height:48,rx:8,style:"fill:var(--ink);opacity:.1"},drag);el("rect",{x:0,y:0,width:110,height:48,rx:8,class:"pg"},drag);el("rect",{x:10,y:12,width:76,height:7,rx:3.5,class:"cuf"},drag);el("rect",{x:10,y:27,width:52,height:6,rx:3,class:"mu"},drag);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const pl=document.getElementById("pellets");for(let i=0;i<26;i++){const y=88+rnd()*56,w=(y-62)/88,x=196+w*8+rnd()*(108-w*16);el("circle",{cx:x,cy:y,r:3.4,class:rnd()>.5?"cuf":"ik"},pl)}
+const pg=document.getElementById("plants");[96,186,276,366].forEach((x,i)=>{const h=70+i%2*24;
+  el("path",{d:`M${x-16} 238L${x+16} 238L${x+11} 222H${x-11}Z`,class:"pg"},pg);
+  el("path",{d:`M${x} 222V${222-h}`,style:"stroke:var(--leaf);stroke-width:3;fill:none"},pg);
+  for(let k=0;k<3;k++){const y=222-h*(.35+k*.25),s=k%2?1:-1;el("ellipse",{cx:x+s*15,cy:y,rx:17,ry:7,transform:`rotate(${s*-28} ${x+s*15} ${y})`,style:`fill:var(--leaf);opacity:${.75+k*.1}`},pg)}
+  el("path",{d:`M${x-6} 286q-4 18 2 30M${x} 286v34M${x+6} 286q4 18-2 30`,style:"stroke:var(--mut);stroke-width:1.4;fill:none"},pg)});
 
-  groups.forEach(g => {
-    g.trigger.addEventListener('mouseenter', () => openGroup(g));
-    g.trigger.addEventListener('mouseleave', () => scheduleClose(g));
-    g.dropdown.addEventListener('mouseenter', () => clearTimeout(g.closeTimer));
-    g.dropdown.addEventListener('mouseleave', () => scheduleClose(g));
-    g.trigger.addEventListener('focusin', () => openGroup(g));
-    g.trigger.addEventListener('focusout', (e) => {
-      if (!g.trigger.contains(e.relatedTarget)) scheduleClose(g);
-    });
-  });
-})();
- 
-/* ── BİYOGRAFİ → en üste kaydır (dropdown içindeki gerçek linklere dokunma) ── */
-(function() {
-  const navBio = document.querySelector('.nav-bio');
-  if (!navBio) return;
-  function goTop(e) {
-    if (e.target.closest('.bio-dropdown')) return;
-    document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
-  }
-  navBio.addEventListener('click', goTop);
-  navBio.addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.bio-dropdown')) {
-      e.preventDefault();
-      document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-})();
- 
-/* ── CV ÖNİZLEME MODAL ── */
-(function() {
-  const modal = document.getElementById('cvModal');
-  const backdrop = document.getElementById('cvModalBackdrop');
-  const closeBtn = document.getElementById('cvModalClose');
-  const openBtns = [document.getElementById('cvOpenBtn1'), document.getElementById('cvOpenBtn2')];
-  if (!modal) return;
-  function open() { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
-  function close() { modal.classList.remove('open'); document.body.style.overflow = ''; }
-  openBtns.forEach(btn => btn && btn.addEventListener('click', open));
-  closeBtn.addEventListener('click', close);
-  backdrop.addEventListener('click', close);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-})();
- 
-/* ── PCB TRACE INJECTION (sadece hover ile tetiklenir) ── */
-function buildTrace(item) {
-  const w = item.offsetWidth;
-  const cx = w / 2;
-  const idx = Array.from(item.parentElement.children).indexOf(item);
-  const jog = (idx % 2 === 0) ? -8 : 8;
-  const traceH = 18;
-  const pathD = `M ${cx},0 L ${cx},6 L ${cx + jog},10 L ${cx + jog},${traceH}`;
-  const dotCX = cx + jog, dotCY = traceH;
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(svgNS, 'svg');
-  svg.setAttribute('class', 'nav-trace');
-  svg.setAttribute('viewBox', `0 0 ${w} ${traceH + 4}`);
-  svg.setAttribute('width', w);
-  svg.setAttribute('height', traceH + 4);
-  svg.style.cssText = `position:absolute;bottom:-${traceH + 2}px;left:0;overflow:visible;pointer-events:none;z-index:3;`;
-  const path = document.createElementNS(svgNS, 'path');
-  path.setAttribute('class', 'trace-path');
-  path.setAttribute('d', pathD);
-  const dot = document.createElementNS(svgNS, 'circle');
-  dot.setAttribute('class', 'trace-dot');
-  dot.setAttribute('cx', dotCX);
-  dot.setAttribute('cy', dotCY);
-  svg.appendChild(path); svg.appendChild(dot);
-  item.appendChild(svg);
+/* katmanlar ve projeler */
+const LAYERS=[
+ {id:"sensor",t:"Sensörler",s:"Gaz, alev, RFID",k:["yemgo","farmgo","vigilant","itfaiye"]},
+ {id:"mcu",t:"ESP32 / Arduino",s:"C / C++",k:["yemgo","arops","vigilant","itfaiye","konsol"]},
+ {id:"cloud",t:"Bulut",s:"Firebase, Vercel",k:["uzmanmentor","nexflow","randevukap","rotus"]},
+ {id:"ai",t:"Yapay zekâ",s:"Python, AI asistan",k:["farmgo","nexflow","mindeal","quizzy","natural","vigilant"]},
+ {id:"ui",t:"Arayüz",s:"React, Next.js",k:["uzmanmentor","nexflow","rifer","rotus","randevukap","natural"]},
+ {id:"user",t:"Kullanıcı",s:"Yayındaki ürünler",k:["uzmanmentor","nexflow","yemgo","rotus","randevukap"]}];
+const items=[...document.querySelectorAll("[data-k]")];
+const nameOf=k=>{const e=items.find(i=>i.dataset.k===k);return e?(e.querySelector("h3,.n")||{}).textContent:k};
+
+/* şema */
+const svg=document.getElementById("boardSvg"),board=document.getElementById("board");
+let sel="mcu",paths=[],raf=0,visible=true;
+function layout(W,H){
+  const v=W<640,n={};
+  if(!v){const cw=Math.min(176,(W-40)/5.6),ch=68,y=H*.66,gap=(W-cw*5)/4;
+    ["sensor","mcu","cloud","ui","user"].forEach((id,i)=>n[id]={x:i*(cw+gap),y:y-ch/2,w:cw,h:ch});
+    n.ai={x:(n.cloud.x+n.ui.x)/2,y:H*.12,w:cw,h:ch};
+  }else{const cw=Math.min(W-70,300),ch=56,step=(H-ch)/5;
+    ["sensor","mcu","cloud","ai","ui","user"].forEach((id,i)=>n[id]={x:i%2?W-cw:0,y:i*step,w:cw,h:ch});}
+  return{n,v};
 }
-window.addEventListener('load', () => {
-  document.querySelectorAll('.nav-item').forEach(item => buildTrace(item));
-});
-let resizeTimer;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => {
-    document.querySelectorAll('.nav-trace').forEach(t => t.remove());
-    document.querySelectorAll('.nav-item').forEach(item => buildTrace(item));
-  }, 150);
-});
- 
-/* ── SCROLL REVEAL ── */
-const reveals = document.querySelectorAll('.reveal');
-const revObs = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 35);
-  });
-}, { threshold: 0.1 });
-reveals.forEach(r => revObs.observe(r));
-
-/* ── YETENEK GRAFİĞİ: proje kategorilerinden anlık hesaplanır ── */
-(function() {
-  const svg = document.getElementById('chart-donut');
-  const legend = document.getElementById('chart-legend');
-  const centerEl = document.getElementById('chart-center');
-  if (!svg || !legend || !centerEl) return;
-
-  const PALETTE = ['#2955a3', '#4f8ff7', '#8c6eff', '#3dbf8f', '#e0a640', '#e0616f'];
-  const svgNS = 'http://www.w3.org/2000/svg';
-
-  const cards = Array.from(document.querySelectorAll('#projects-grid .project-card:not(.more-card)'));
-  const counts = {};
-  const titlesByCat = {};
-  cards.forEach(card => {
-    const cat = card.getAttribute('data-category') || 'Diğer';
-    counts[cat] = (counts[cat] || 0) + 1;
-    const title = card.querySelector('.project-title')?.textContent?.trim() || '';
-    (titlesByCat[cat] = titlesByCat[cat] || []).push(title);
-  });
-
-  const total = cards.length;
-  const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
-  if (!total || !cats.length) return;
-
-  const R = 78, CX = 100, CY = 100, STROKE = 24;
-  const circumference = 2 * Math.PI * R;
-
-  const bg = document.createElementNS(svgNS, 'circle');
-  bg.setAttribute('cx', CX); bg.setAttribute('cy', CY); bg.setAttribute('r', R);
-  bg.setAttribute('fill', 'none');
-  bg.style.stroke = 'var(--border)';
-  bg.setAttribute('stroke-width', STROKE);
-  svg.appendChild(bg);
-
-  let offset = 0;
-  cats.forEach((cat, i) => {
-    const pct = counts[cat] / total;
-    const color = PALETTE[i % PALETTE.length];
-    const dash = pct * circumference;
-
-    const circle = document.createElementNS(svgNS, 'circle');
-    circle.setAttribute('cx', CX); circle.setAttribute('cy', CY); circle.setAttribute('r', R);
-    circle.setAttribute('fill', 'none');
-    circle.setAttribute('stroke', color);
-    circle.setAttribute('stroke-width', STROKE);
-    circle.setAttribute('stroke-linecap', 'butt');
-    circle.setAttribute('stroke-dasharray', `0 ${circumference}`);
-    circle.setAttribute('stroke-dashoffset', String(-offset));
-    circle.setAttribute('transform', `rotate(-90 ${CX} ${CY})`);
-    svg.appendChild(circle);
-    requestAnimationFrame(() => {
-      circle.setAttribute('stroke-dasharray', `${dash} ${circumference - dash}`);
-    });
-    offset += dash;
-
-    const li = document.createElement('li');
-    li.className = 'chart-legend-item';
-    li.innerHTML = `
-      <span class="chart-legend-dot" style="background:${color}"></span>
-      <div>
-        <div class="chart-legend-name">${cat}</div>
-        <div class="chart-legend-meta"><strong>${counts[cat]}</strong> / ${total} proje · %${Math.round(pct * 100)}</div>
-        <div class="chart-legend-projects">${titlesByCat[cat].join(', ')}</div>
-      </div>`;
-    legend.appendChild(li);
-  });
-
-  centerEl.innerHTML = `<span class="chart-center-num">${total}</span><span class="chart-center-label">Proje</span>`;
-})();
- 
-/* ── PROJECTS CAROUSEL ── */
-(function() {
-  const track = document.getElementById('projects-grid');
-  const prevBtn = document.getElementById('prevProj');
-  const nextBtn = document.getElementById('nextProj');
-  if (!track || !prevBtn || !nextBtn) return;
-
-  function pageWidth() {
-    const card = track.querySelector('.project-card');
-    if (!card) return track.clientWidth;
-    const style = getComputedStyle(track);
-    const gap = parseFloat(style.columnGap || style.gap || 20);
-    return card.getBoundingClientRect().width + gap;
+function route(a,b,v){
+  if(!v){
+    if(Math.abs(a.y-b.y)<2){const y=a.y+a.h/2,x1=a.x+a.w,x2=b.x,m=(x1+x2)/2;return{d:`M${x1} ${y}H${m-10}l10 -10l10 10H${x2}`,via:[m,y-10]}}
+    const down=a.y<b.y;
+    if(down){const x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x+b.w*.5,y2=b.y;return{d:`M${x1} ${y1}H${x2-14}q14 0 14 14V${y2}`,via:[x2,y1+14]}}
+    const x1=a.x+a.w*.5,y1=a.y,x2=b.x,y2=b.y+b.h/2;return{d:`M${x1} ${y1}V${y2+14}q0 -14 14 -14H${x2}`,via:[x1,y2+14]};
   }
-  function updateButtons() {
-    const maxScroll = track.scrollWidth - track.clientWidth - 4;
-    prevBtn.disabled = track.scrollLeft <= 4;
-    nextBtn.disabled = track.scrollLeft >= maxScroll;
-  }
-  prevBtn.addEventListener('click', () => { track.scrollBy({ left: -pageWidth() * 3, behavior: 'smooth' }); });
-  nextBtn.addEventListener('click', () => { track.scrollBy({ left: pageWidth() * 3, behavior: 'smooth' }); });
-  track.addEventListener('scroll', updateButtons, { passive: true });
-  window.addEventListener('resize', updateButtons);
-  updateButtons();
-})();
+  const ax=a.x+a.w/2,bx=b.x+b.w/2,y1=a.y+a.h+6,y2=b.y-6,m=(y1+y2)/2,s=bx>ax?1:-1;
+  return{d:`M${ax} ${y1}V${m-8}L${ax+8*s} ${m}H${bx-8*s}L${bx} ${m+8}V${y2}`,via:[(ax+bx)/2,m]};
+}
+function draw(){
+  const W=board.clientWidth,H=board.clientHeight;if(!W)return;
+  const{n,v}=layout(W,H);svg.innerHTML="";paths=[];
+  const tg=el("g",{},svg);
+  const order=v?[["sensor","mcu"],["mcu","cloud"],["cloud","ai"],["ai","ui"],["ui","user"]]:[["sensor","mcu"],["mcu","cloud"],["cloud","ui"],["ui","user"],["cloud","ai"],["ai","ui"]];
+  order.forEach(([a,b])=>{const r=route(n[a],n[b],v);paths.push(el("path",{d:r.d,class:"trace"},tg));el("circle",{cx:r.via[0],cy:r.via[1],r:4.5,class:"via"},tg)});
+  LAYERS.forEach(L=>{const b=n[L.id],g=el("g",{class:"chip"+(L.id===sel?" on":""),tabindex:0,role:"button","aria-pressed":L.id===sel,"aria-label":L.t+", "+L.k.length+" proje","data-id":L.id},svg);
+    const pins=Math.max(3,Math.floor(b.w/22));for(let i=0;i<pins;i++){const px=b.x+14+i*((b.w-28)/(pins-1))-3;el("rect",{x:px,y:b.y-6,width:6,height:6,class:"pin"},g);el("rect",{x:px,y:b.y+b.h,width:6,height:6,class:"pin"},g)}
+    el("rect",{x:b.x,y:b.y,width:b.w,height:b.h,rx:6,class:"body"},g);
+    el("circle",{cx:b.x+10,cy:b.y+10,r:2.5,style:"fill:var(--chip)"},g);
+    const t=el("text",{x:b.x+16,y:b.y+b.h/2-2,class:"t"},g);t.textContent=L.t;
+    const s=el("text",{x:b.x+16,y:b.y+b.h/2+17,class:"s"},g);s.textContent=L.s;
+    g.addEventListener("click",()=>select(L.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(L.id)}});});
+  pulse();
+}
+function select(id){sel=id;svg.querySelectorAll(".chip").forEach(c=>{const on=c.dataset.id===id;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)});readout()}
+function readout(){const L=LAYERS.find(l=>l.id===sel),names=document.getElementById("readNames");names.textContent="";
+  const b=document.createElement("b");b.textContent=L.t+": ";names.append(b,L.k.map(nameOf).join(", "))}
+document.getElementById("readGo").addEventListener("click",()=>{applyFilter({node:LAYERS.find(l=>l.id===sel)});document.getElementById("projeler").scrollIntoView({behavior:reduce?"auto":"smooth"})});
+function pulse(){cancelAnimationFrame(raf);if(reduce||!paths.length)return;
+  const dots=paths.map(p=>({p,len:p.getTotalLength(),c:el("circle",{r:3.2,class:"pulse"},svg)}));const t0=performance.now();
+  const tick=t=>{if(visible)dots.forEach((d,i)=>{const pt=d.p.getPointAtLength(((t-t0)/2400+i*.17)%1*d.len);d.c.setAttribute("cx",pt.x);d.c.setAttribute("cy",pt.y)});raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+const boardRO=new ResizeObserver(draw);boardRO.observe(board);
+const boardIO=new IntersectionObserver(es=>{visible=es[0].isIntersecting});boardIO.observe(board);
+readout();
+
+/* filtreler */
+const fbox=document.getElementById("filters");let nodeBtn=null;
+function applyFilter({cat="all",node=null}){
+  const run=()=>{
+    items.forEach(i=>{i.hidden=!(node?node.k.includes(i.dataset.k):cat==="all"||i.dataset.c.split(" ").includes(cat))});
+    fbox.querySelectorAll("button[data-f]").forEach(b=>b.setAttribute("aria-pressed",!node&&b.dataset.f===cat));
+    if(nodeBtn){nodeBtn.remove();nodeBtn=null}
+    if(node){nodeBtn=document.createElement("button");nodeBtn.type="button";nodeBtn.className="node";nodeBtn.setAttribute("aria-pressed","true");nodeBtn.textContent=node.t+" ×";nodeBtn.addEventListener("click",()=>applyFilter({}));fbox.append(nodeBtn)}
+    document.getElementById("empty").hidden=[...document.querySelectorAll("#rows li")].some(l=>!l.hidden);
+  };
+  if(document.startViewTransition&&!reduce)document.startViewTransition(run);else run();
+}
+fbox.addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(b)applyFilter({cat:b.dataset.f})});
+
+/* CV penceresi, kopyalama */
+const dlg=document.getElementById("cvDlg"),frame=dlg.querySelector("iframe");
+document.querySelectorAll("[data-cv]").forEach(b=>b.addEventListener("click",()=>{if(!frame.getAttribute("src"))frame.src=frame.dataset.src;dlg.showModal()}));
+document.getElementById("cvClose").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+document.getElementById("copy").addEventListener("click",async()=>{const out=document.getElementById("copied");
+  try{await navigator.clipboard.writeText("yigitemirkalabalik0@gmail.com");out.textContent="Kopyalandı"}catch(e){out.textContent="Kopyalanamadı"}
+  setTimeout(()=>out.textContent="",2200)});
+}
 </script>
 </body>
 </html>
